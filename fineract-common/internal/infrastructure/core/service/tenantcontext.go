@@ -23,3 +23,11 @@ func SetTenant(tenant *Tenant) *Tenant {
 func GetTenant() *Tenant {
 	return currentTenant
 }
+
+// TenantIdentifier returns the tenant identifier.
+func (t *Tenant) TenantIdentifier() string {
+	if t == nil {
+		return ""
+	}
+	return t.Identifier
+}

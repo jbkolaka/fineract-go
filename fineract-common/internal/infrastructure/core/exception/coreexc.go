@@ -145,3 +145,9 @@ func ErrorHandlerGetMappable(cause error, code, message string) error {
 	}
 	return NewPlatformDataIntegrityException(code, fmt.Sprintf("%s: %v", message, cause), "id")
 }
+
+// NewGeneralPlatformDomainRuleException creates a general platform domain rule
+// exception with the given message code and arguments.
+func NewGeneralPlatformDomainRuleException(code, message string, args ...any) *AbstractPlatformDomainRuleException {
+	return NewAbstractPlatformDomainRuleException(code, message, args...)
+}

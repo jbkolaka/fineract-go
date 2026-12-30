@@ -297,3 +297,52 @@ func (b *DataValidatorBuilder) AnyOfNotNull(values ...any) *DataValidatorBuilder
 	b.add(core.ParameterError(code, "No parameters passed for update.", "id"))
 	return b
 }
+
+// FailWithCodeAndMessage reports a validation failure with an explicit message.
+func (b *DataValidatorBuilder) FailWithCodeAndMessage(code, message string) *DataValidatorBuilder {
+	validationCode := "validation.msg." + b.resource + "." + b.parameter + "." + code
+	b.add(core.ParameterError(validationCode, message, b.parameter, b.value))
+	return b
+}
+
+// ZeroOrPositiveAmount requires a positive integer value (zero is not allowed).
+func (b *DataValidatorBuilder) ZeroOrPositiveAmount() *DataValidatorBuilder {
+	if b.value == nil && !b.ignoreNullValue {
+		code := "validation.msg." + b.resource + "." + b.parameter + ".cannot.be.blank"
+		b.add(core.ParameterError(code, fmt.Sprintf("The parameter `%s` must be positive.", b.parameter), b.parameter, b.value))
+		return b
+	}
+	if b.value == nil {
+		return b
+	}
+	n, err := strconv.Atoi(fmt.Sprint(b.value))
+	if err != nil || n <= 0 {
+		code := "validation.msg." + b.resource + "." + b.parameter + ".not.greater.than.zero"
+		b.add(core.ParameterError(code, fmt.Sprintf("The parameter `%s` must be greater than 0.", b.parameter), b.parameter, b.value))
+	}
+	return b
+}
+
+// IsOneOfTheseStringValues requires the value to be one of the given strings.
+func (b *DataValidatorBuilder) IsOneOfTheseStringValues(values []string) *DataValidatorBuilder {
+	if b.value == nil && !b.ignoreNullValue {
+		code := "validation.msg." + b.resource + "." + b.parameter + ".cannot.be.blank"
+		b.add(core.ParameterError(code, fmt.Sprintf("The parameter `%s` must not be blank.", b.parameter), b.parameter, b.value))
+		return b
+	}
+	if b.value == nil {
+		return b
+	}
+	matched := false
+	for _, v := range values {
+		if fmt.Sprint(b.value) == v {
+			matched = true
+			break
+		}
+	}
+	if !matched {
+		code := "validation.msg." + b.resource + "." + b.parameter + ".is.not.one.of.expected.values"
+		b.add(core.ParameterError(code, fmt.Sprintf("The parameter `%s` must be one of the permitted values.", b.parameter), b.parameter, b.value))
+	}
+	return b
+}

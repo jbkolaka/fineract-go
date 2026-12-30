@@ -1,28 +1,35 @@
 package api
 
-// RequestParameterSettings holds parsed API request parameters.
-type RequestParameterSettings struct {
-	template bool
-}
+import (
+	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/serialization"
+)
 
-func (s *RequestParameterSettings) IsTemplate() bool {
-	return s != nil && s.template
-}
-
-// ApiRequestParameterHelper mirrors ApiRequestParameterHelper.Process.
+// ApiRequestParameterHelper processes query parameters for API request features.
 type ApiRequestParameterHelper struct{}
 
 func NewApiRequestParameterHelper() *ApiRequestParameterHelper {
 	return &ApiRequestParameterHelper{}
 }
 
-// Process interprets request parameters, including the template flag.
-func (h *ApiRequestParameterHelper) Process(params map[string]string) *RequestParameterSettings {
-	settings := &RequestParameterSettings{}
-	if params != nil {
-		if v, ok := params["template"]; ok && (v == "true" || v == "1") {
-			settings.template = true
+func (h *ApiRequestParameterHelper) ProcessWithMandatoryParameters(queryParameters QueryParams, mandatoryResponseParameters map[string]struct{}) *serialization.ApiRequestJSONSerializationSettings {
+	responseParameters := ExtractFieldsForResponseIfProvided(queryParameters)
+	if len(responseParameters) > 0 {
+		for k := range mandatoryResponseParameters {
+			responseParameters[k] = struct{}{}
 		}
 	}
-	return settings
+	template := Template(queryParameters)
+	makerCheckerable := MakerCheckerable(queryParameters)
+	includeJSON := IncludeJSON(queryParameters)
+
+	return serialization.ApiRequestJSONSerializationSettingsFrom(responseParameters, template, makerCheckerable, includeJSON)
+}
+
+func (h *ApiRequestParameterHelper) Process(queryParameters QueryParams) *serialization.ApiRequestJSONSerializationSettings {
+	responseParameters := ExtractFieldsForResponseIfProvided(queryParameters)
+	template := Template(queryParameters)
+	makerCheckerable := MakerCheckerable(queryParameters)
+	includeJSON := IncludeJSON(queryParameters)
+
+	return serialization.ApiRequestJSONSerializationSettingsFrom(responseParameters, template, makerCheckerable, includeJSON)
 }

@@ -28,8 +28,20 @@ func (f Field) Eq(value any) Predicate {
 	return Predicate{Field: f, Op: "eq", Value: value}
 }
 
+func (f Field) Ne(value any) Predicate {
+	return Predicate{Field: f, Op: "ne", Value: value}
+}
+
 func (f Field) Like(value string) Predicate {
 	return Predicate{Field: f, Op: "like", Value: value}
+}
+
+func (f Field) IsNull() Predicate {
+	return Predicate{Field: f, Op: "null"}
+}
+
+func (f Field) IsNotNull() Predicate {
+	return Predicate{Field: f, Op: "notnull"}
 }
 
 func (f Field) IsTrue() Predicate {
@@ -54,6 +66,22 @@ func (f Field) Desc() OrderSpec {
 	return OrderSpec{Field: f, Ascending: false}
 }
 
+// Table is implemented by query table descriptors.
+type Table interface {
+	TableName() string
+}
+
+// BasicTable is a simple named table descriptor.
+type BasicTable struct {
+	Name string
+}
+
+func NewTable(name string) BasicTable {
+	return BasicTable{Name: name}
+}
+
+func (t BasicTable) TableName() string { return t.Name }
+
 // CAccountNumberFormatTable exposes the columns of c_account_number_format.
 type CAccountNumberFormatTable struct {
 	ID              Field
@@ -67,6 +95,111 @@ var CAccountNumberFormat = CAccountNumberFormatTable{
 	AccountTypeEnum: Field{Table: "c_account_number_format", Name: "account_type_enum"},
 	PrefixTypeEnum:  Field{Table: "c_account_number_format", Name: "prefix_type_enum"},
 	PrefixCharacter: Field{Table: "c_account_number_format", Name: "prefix_character"},
+}
+
+func (CAccountNumberFormatTable) TableName() string { return "c_account_number_format" }
+
+// CConfigurationTable exposes the columns of c_configuration.
+type CConfigurationTable struct {
+	ID          Field
+	Name        Field
+	Enabled     Field
+	Value       Field
+	DateValue   Field
+	Description Field
+	StringValue Field
+	IsTrapDoor  Field
+}
+
+var CConfiguration = CConfigurationTable{
+	ID:          Field{Table: "c_configuration", Name: "id"},
+	Name:        Field{Table: "c_configuration", Name: "name"},
+	Enabled:     Field{Table: "c_configuration", Name: "enabled"},
+	Value:       Field{Table: "c_configuration", Name: "value"},
+	DateValue:   Field{Table: "c_configuration", Name: "date_value"},
+	Description: Field{Table: "c_configuration", Name: "description"},
+	StringValue: Field{Table: "c_configuration", Name: "string_value"},
+	IsTrapDoor:  Field{Table: "c_configuration", Name: "is_trap_door"},
+}
+
+func (CConfigurationTable) TableName() string { return "c_configuration" }
+
+// XRegisteredTableTable exposes the columns of x_registered_table.
+type XRegisteredTableTable struct {
+	RegisteredTableName Field
+	Category            Field
+}
+
+var XRegisteredTable = XRegisteredTableTable{
+	RegisteredTableName: Field{Table: "x_registered_table", Name: "registered_table_name"},
+	Category:            Field{Table: "x_registered_table", Name: "category"},
+}
+
+func (XRegisteredTableTable) TableName() string { return "x_registered_table" }
+
+// CExternalServiceTable exposes the columns of c_external_service.
+type CExternalServiceTable struct {
+	ID   Field
+	Name Field
+}
+
+var CExternalService = CExternalServiceTable{
+	ID:   Field{Table: "c_external_service", Name: "id"},
+	Name: Field{Table: "c_external_service", Name: "name"},
+}
+
+func (CExternalServiceTable) TableName() string { return "c_external_service" }
+
+// QCExternalService models the c_external_service table used by QueryDSL.
+type QCExternalService struct {
+	Alias string
+	ID    Field
+	Name  Field
+}
+
+func NewQCExternalService(alias string) *QCExternalService {
+	if alias == "" {
+		alias = "c_external_service"
+	}
+	return &QCExternalService{
+		Alias: alias,
+		ID:    Field{Table: alias, Name: "id"},
+		Name:  Field{Table: alias, Name: "name"},
+	}
+}
+
+func (t *QCExternalService) TableName() string {
+	if t == nil {
+		return ""
+	}
+	return t.Alias
+}
+
+// QCExternalServiceProperties models the c_external_service_properties table.
+type QCExternalServiceProperties struct {
+	Alias             string
+	Name              Field
+	Value             Field
+	ExternalServiceID Field
+}
+
+func NewQCExternalServiceProperties(alias string) *QCExternalServiceProperties {
+	if alias == "" {
+		alias = "c_external_service_properties"
+	}
+	return &QCExternalServiceProperties{
+		Alias:             alias,
+		Name:              Field{Table: alias, Name: "name"},
+		Value:             Field{Table: alias, Name: "value"},
+		ExternalServiceID: Field{Table: alias, Name: "external_service_id"},
+	}
+}
+
+func (t *QCExternalServiceProperties) TableName() string {
+	if t == nil {
+		return ""
+	}
+	return t.Alias
 }
 
 // QMCode models the m_code table used by QueryDSL.
@@ -93,6 +226,8 @@ func NewQMCode(alias string) *QMCode {
 	t := newQMCodeValue(alias)
 	return &t
 }
+
+func (t QMCode) TableName() string { return t.Alias }
 
 // MCode is the default m_code table alias.
 var MCode = newQMCodeValue("m_code")
@@ -130,6 +265,13 @@ func NewQMCodeValue(alias string) *QMCodeValue {
 	return &t
 }
 
+func (t QMCodeValue) TableName() string { return t.Alias }
+
+// Tuple exposes values of one result row by column expression.
+type Tuple interface {
+	Get(field Field) any
+}
+
 // Row holds values for one result row keyed by column name.
 type Row struct {
 	values map[string]any
@@ -151,6 +293,62 @@ func (r *Row) Get(field Field) any {
 	return r.values[field.key()]
 }
 
+// SQLExpression is a sub-select expression (for example EXISTS ...).
+type SQLExpression struct {
+	table  any
+	alias  string
+	exists bool
+	or     []*SQLExpression
+}
+
+// SQLExpressionsSelectOne starts a SELECT 1 expression.
+func SQLExpressionsSelectOne() *SQLExpression {
+	return &SQLExpression{}
+}
+
+func (e *SQLExpression) From(table any) *SQLExpression {
+	if e == nil {
+		return e
+	}
+	e.table = table
+	return e
+}
+
+func (e *SQLExpression) Exists() *SQLExpression {
+	if e == nil {
+		return e
+	}
+	e.exists = true
+	return e
+}
+
+func (e *SQLExpression) Or(other *SQLExpression) *SQLExpression {
+	if e == nil {
+		return other
+	}
+	e.or = append(e.or, other)
+	return e
+}
+
+func (e *SQLExpression) As(alias string) *SQLExpression {
+	if e == nil {
+		return e
+	}
+	e.alias = alias
+	return e
+}
+
+// Projection describes a mapped select projection.
+type Projection struct {
+	Columns []any
+	Map     func(Tuple) (any, error)
+}
+
+// NewProjection constructs a projection.
+func NewProjection(columns []any, mapper func(Tuple) (any, error)) *Projection {
+	return &Projection{Columns: columns, Map: mapper}
+}
+
 // SQLQueryFactory creates QueryDSL-style select queries.
 type SQLQueryFactory struct{}
 
@@ -159,7 +357,7 @@ func NewSQLQueryFactory() *SQLQueryFactory {
 }
 
 type SelectQuery struct {
-	fields  []Field
+	fields  []any
 	from    string
 	joins   []string
 	where   []Predicate
@@ -167,16 +365,18 @@ type SelectQuery struct {
 	fetchFn func(where []Predicate) ([]*Row, error)
 }
 
-func (f *SQLQueryFactory) Select(fields ...Field) *SelectQuery {
+func (f *SQLQueryFactory) Select(fields ...any) *SelectQuery {
 	return &SelectQuery{fields: fields}
 }
 
 func tableName(table any) string {
 	switch t := table.(type) {
-	case CAccountNumberFormatTable:
-		return "c_account_number_format"
+	case Table:
+		return t.TableName()
 	case *CAccountNumberFormatTable:
-		return "c_account_number_format"
+		if t != nil {
+			return "c_account_number_format"
+		}
 	case QMCode:
 		return t.Alias
 	case *QMCode:
@@ -201,6 +401,13 @@ func (q *SelectQuery) From(table any) *SelectQuery {
 }
 
 func (q *SelectQuery) InnerJoin(table any) *SelectQuery {
+	if name := tableName(table); name != "" {
+		q.joins = append(q.joins, name)
+	}
+	return q
+}
+
+func (q *SelectQuery) Join(table any) *SelectQuery {
 	if name := tableName(table); name != "" {
 		q.joins = append(q.joins, name)
 	}
