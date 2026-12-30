@@ -72,6 +72,11 @@ func (b *CommandProcessingResultBuilder) WithResourceID(resourceID int64) *Comma
 	return b
 }
 
+func (b *CommandProcessingResultBuilder) WithSubEntityID(subEntityID int64) *CommandProcessingResultBuilder {
+	b.result.SubResourceID = &subEntityID
+	return b
+}
+
 func (b *CommandProcessingResultBuilder) With(changes map[string]any) *CommandProcessingResultBuilder {
 	b.result.Changes = changes
 	return b
@@ -205,6 +210,42 @@ func (b *DataValidatorBuilder) IntegerGreaterThanZero() *DataValidatorBuilder {
 		code := "validation.msg." + b.resource + "." + b.parameter + ".not.greater.than.zero"
 		b.add(core.ParameterError(code, fmt.Sprintf("The parameter `%s` must be greater than 0.", b.parameter), b.parameter, n, 0))
 	}
+	return b
+}
+
+func (b *DataValidatorBuilder) NotExceedingLengthOf(max int) *DataValidatorBuilder {
+	if b.value == nil && b.ignoreNullValue {
+		return b
+	}
+	if b.value == nil {
+		return b
+	}
+	value := strings.TrimSpace(fmt.Sprint(b.value))
+	if len(value) > max {
+		code := "validation.msg." + b.resource + "." + b.parameter + ".exceeds.max.length"
+		msg := fmt.Sprintf("The parameter `%s` exceeds max length of %d.", b.parameter, max)
+		b.add(core.ParameterError(code, msg, b.parameter, max, value))
+	}
+	return b
+}
+
+func (b *DataValidatorBuilder) ValidateForBooleanValue() *DataValidatorBuilder {
+	if b.value == nil && b.ignoreNullValue {
+		return b
+	}
+	if b.value == nil {
+		return b
+	}
+	switch v := b.value.(type) {
+	case bool:
+		return b
+	case string:
+		if _, err := strconv.ParseBool(strings.TrimSpace(v)); err == nil {
+			return b
+		}
+	}
+	code := "validation.msg." + b.resource + "." + b.parameter + ".must.be.true.or.false"
+	b.add(core.ParameterError(code, fmt.Sprintf("The parameter `%s` must be set as true or false.", b.parameter), b.parameter, b.value))
 	return b
 }
 

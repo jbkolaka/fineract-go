@@ -17,8 +17,47 @@ type PlatformAPIDataValidationException struct {
 	Errors []*coredata.APIParameterError
 }
 
-func NewPlatformAPIDataValidationException(errs []*coredata.APIParameterError) *PlatformAPIDataValidationException {
+// NewPlatformAPIDataValidationException accepts either a single slice of
+// validation errors or the legacy (code, message, errors) form used by some
+// translated validators.
+func NewPlatformAPIDataValidationException(args ...any) *PlatformAPIDataValidationException {
+	var errs []*coredata.APIParameterError
+	switch len(args) {
+	case 1:
+		errs, _ = args[0].([]*coredata.APIParameterError)
+	case 3:
+		errs, _ = args[2].([]*coredata.APIParameterError)
+	}
 	return &PlatformAPIDataValidationException{Errors: errs}
+}
+
+// AbstractPlatformDomainRuleException mirrors
+// AbstractPlatformDomainRuleException: a business-rule violation.
+type AbstractPlatformDomainRuleException struct {
+	Code    string
+	Message string
+	Args    []any
+	Cause   error
+}
+
+func NewAbstractPlatformDomainRuleException(code, message string, args ...any) *AbstractPlatformDomainRuleException {
+	exc := &AbstractPlatformDomainRuleException{Code: code, Message: message}
+	for _, arg := range args {
+		if err, ok := arg.(error); ok {
+			exc.Cause = err
+			continue
+		}
+		exc.Args = append(exc.Args, arg)
+	}
+	return exc
+}
+
+func (e *AbstractPlatformDomainRuleException) Error() string { return e.Message }
+func (e *AbstractPlatformDomainRuleException) Unwrap() error { return e.Cause }
+func (e *AbstractPlatformDomainRuleException) Status() int   { return 403 }
+func (e *AbstractPlatformDomainRuleException) GlobalErrorResponse() core.ApiGlobalErrorResponse {
+	return core.NewGlobalErrorResponse(403, e.Code, e.Message, e.Message,
+		[]core.ApiParameterError{core.GeneralError(e.Code, e.Message, e.Args...)})
 }
 
 func (e *PlatformAPIDataValidationException) Error() string { return "validation errors exist" }

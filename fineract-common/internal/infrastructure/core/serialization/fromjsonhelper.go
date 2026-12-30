@@ -104,3 +104,23 @@ func (h *FromJSONHelper) ExtractIntegerSansLocaleNamed(name string, element any)
 	}
 	return 0
 }
+
+func (h *FromJSONHelper) ExtractBooleanNamed(name string, element any) bool {
+	m := asMap(element)
+	if m == nil {
+		return false
+	}
+	v, ok := m[name]
+	if !ok || v == nil {
+		return false
+	}
+	switch x := v.(type) {
+	case bool:
+		return x
+	case string:
+		b, err := strconv.ParseBool(strings.TrimSpace(x))
+		return err == nil && b
+	default:
+		return false
+	}
+}

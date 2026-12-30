@@ -8,19 +8,24 @@ import (
 
 // JsonCommand mirrors org.apache.fineract.infrastructure.core.api.JsonCommand.
 type JsonCommand struct {
-	raw       string
-	values    map[string]any
-	commandID *int64
-	entityID  int64
+	raw         string
+	values      map[string]any
+	commandID   *int64
+	entityID    int64
+	subentityID int64
 }
 
-func NewJsonCommand(raw string, commandID *int64, entityID int64) (*JsonCommand, error) {
+func NewJsonCommand(raw string, commandID *int64, entityID int64, subentityID ...int64) (*JsonCommand, error) {
 	var v any
 	if err := json.Unmarshal([]byte(raw), &v); err != nil {
 		return nil, err
 	}
 	m, _ := v.(map[string]any)
-	return &JsonCommand{raw: raw, values: m, commandID: commandID, entityID: entityID}, nil
+	cmd := &JsonCommand{raw: raw, values: m, commandID: commandID, entityID: entityID}
+	if len(subentityID) > 0 {
+		cmd.subentityID = subentityID[0]
+	}
+	return cmd, nil
 }
 
 func (c *JsonCommand) JSON() string {
@@ -42,6 +47,13 @@ func (c *JsonCommand) EntityID() int64 {
 		return 0
 	}
 	return c.entityID
+}
+
+func (c *JsonCommand) SubentityID() int64 {
+	if c == nil {
+		return 0
+	}
+	return c.subentityID
 }
 
 func (c *JsonCommand) HasParameter(name string) bool {
@@ -67,6 +79,16 @@ func (c *JsonCommand) IntegerValueSansLocaleOfParameterNamed(name string) *int {
 	var n int
 	switch x := v.(type) {
 	case float64:
+		n = int(x)
+	case json.Number:
+		parsed, err := x.Int64()
+		if err != nil {
+			return nil
+		}
+		n = int(parsed)
+	case int:
+		n = x
+	case int64:
 		n = int(x)
 	case string:
 		parsed, err := strconv.Atoi(strings.TrimSpace(x))
@@ -96,30 +118,100 @@ func (c *JsonCommand) StringValueOfParameterNamed(name string) *string {
 	return &s
 }
 
-func (c *JsonCommand) IsChangeInIntegerSansLocaleParameterNamed(name string, existing *int) bool {
+func (c *JsonCommand) BooleanObjectValueOfParameterNamed(name string) *bool {
+	if c == nil || c.values == nil {
+		return nil
+	}
+	v, ok := c.values[name]
+	if !ok || v == nil {
+		return nil
+	}
+	switch x := v.(type) {
+	case bool:
+		return &x
+	case string:
+		if strings.TrimSpace(x) != "" {
+			b, err := strconv.ParseBool(strings.TrimSpace(x))
+			if err == nil {
+				return &b
+			}
+		}
+	}
+	return nil
+}
+
+func (c *JsonCommand) BooleanPrimitiveValueOfParameterNamed(name string) bool {
+	b := c.BooleanObjectValueOfParameterNamed(name)
+	return b != nil && *b
+}
+
+func intPointerValue(existing any) (int, bool) {
+	switch x := existing.(type) {
+	case int:
+		return x, true
+	case *int:
+		if x != nil {
+			return *x, true
+		}
+	case int64:
+		return int(x), true
+	case *int64:
+		if x != nil {
+			return int(*x), true
+		}
+	}
+	return 0, false
+}
+
+func stringPointerValue(existing any) (string, bool) {
+	switch x := existing.(type) {
+	case string:
+		return x, true
+	case *string:
+		if x != nil {
+			return *x, true
+		}
+	}
+	return "", false
+}
+
+func (c *JsonCommand) IsChangeInIntegerSansLocaleParameterNamed(name string, existing any) bool {
 	if !c.HasParameter(name) {
 		return false
 	}
 	v := c.IntegerValueSansLocaleOfParameterNamed(name)
-	if v == nil && existing == nil {
+	old, oldOK := intPointerValue(existing)
+	if v == nil && !oldOK {
 		return false
 	}
-	if v == nil || existing == nil {
+	if v == nil || !oldOK {
 		return true
 	}
-	return *v != *existing
+	return *v != old
 }
 
-func (c *JsonCommand) IsChangeInStringParameterNamed(name string, existing *string) bool {
+func (c *JsonCommand) IsChangeInStringParameterNamed(name string, existing any) bool {
 	if !c.HasParameter(name) {
 		return false
 	}
 	v := c.StringValueOfParameterNamed(name)
-	if v == nil && existing == nil {
+	old, oldOK := stringPointerValue(existing)
+	if v == nil && !oldOK {
 		return false
 	}
-	if v == nil || existing == nil {
+	if v == nil || !oldOK {
 		return true
 	}
-	return *v != *existing
+	return *v != old
+}
+
+func (c *JsonCommand) IsChangeInBooleanParameterNamed(name string, existing bool) bool {
+	if !c.HasParameter(name) {
+		return false
+	}
+	v := c.BooleanObjectValueOfParameterNamed(name)
+	if v == nil {
+		return existing
+	}
+	return *v != existing
 }
