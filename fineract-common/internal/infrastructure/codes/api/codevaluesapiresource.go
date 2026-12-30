@@ -108,7 +108,11 @@ func (r *CodeValuesApiResource) CreateCodeValueByCodeName(codeName string, apiRe
 	if err != nil {
 		return nil, err
 	}
-	commandRequest := commandsservice.NewCommandWrapperBuilder().CreateCodeValueByCodeName(code.ID, codeName).WithJSON(apiRequestBodyAsJSON).Build()
+	codeID := int64(0)
+	if code.ID != nil {
+		codeID = *code.ID
+	}
+	commandRequest := commandsservice.NewCommandWrapperBuilder().CreateCodeValueByCodeName(codeID, codeName).WithJSON(apiRequestBodyAsJSON).Build()
 
 	return r.commandsSourceWritePlatformService.LogCommandSource(commandRequest)
 }
@@ -119,7 +123,11 @@ func (r *CodeValuesApiResource) UpdateCodeValueByCodeName(codeName string, codeV
 	if err != nil {
 		return nil, err
 	}
-	commandRequest := commandsservice.NewCommandWrapperBuilder().UpdateCodeValueByCodeName(codeName, code.ID, codeValueID).WithJSON(apiRequestBodyAsJSON).Build()
+	codeID := int64(0)
+	if code.ID != nil {
+		codeID = *code.ID
+	}
+	commandRequest := commandsservice.NewCommandWrapperBuilder().UpdateCodeValueByCodeName(codeName, codeID, codeValueID).WithJSON(apiRequestBodyAsJSON).Build()
 
 	return r.commandsSourceWritePlatformService.LogCommandSource(commandRequest)
 }
@@ -130,7 +138,11 @@ func (r *CodeValuesApiResource) DeleteCodeValueByCodeName(codeName string, codeV
 	if err != nil {
 		return nil, err
 	}
-	commandRequest := commandsservice.NewCommandWrapperBuilder().DeleteCodeValueByCodeName(codeName, code.ID, codeValueID).Build()
+	codeID := int64(0)
+	if code.ID != nil {
+		codeID = *code.ID
+	}
+	commandRequest := commandsservice.NewCommandWrapperBuilder().DeleteCodeValueByCodeName(codeName, codeID, codeValueID).Build()
 
 	return r.commandsSourceWritePlatformService.LogCommandSource(commandRequest)
 }
