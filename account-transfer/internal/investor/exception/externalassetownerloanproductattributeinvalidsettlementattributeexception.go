@@ -1,0 +1,20 @@
+package exception
+
+import "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/exception"
+
+// ExternalAssetOwnerLoanProductAttributeInvalidSettlementAttributeException
+// is thrown when the settlement attribute is invalid.
+type ExternalAssetOwnerLoanProductAttributeInvalidSettlementAttributeException struct {
+	*exception.AbstractPlatformDomainRuleException
+}
+
+const externalAssetOwnerLoanProductAttributeInvalidSettlementErrorCode = "error.msg.externalAssetOwnerLoanProductAttribute.invalidSettlementAttribute"
+
+func NewExternalAssetOwnerLoanProductAttributeInvalidSettlementAttributeException(errorMessage string) *ExternalAssetOwnerLoanProductAttributeInvalidSettlementAttributeException {
+	return &ExternalAssetOwnerLoanProductAttributeInvalidSettlementAttributeException{
+		AbstractPlatformDomainRuleException: exception.NewAbstractPlatformDomainRuleException(
+			externalAssetOwnerLoanProductAttributeInvalidSettlementErrorCode,
+			errorMessage,
+		),
+	}
+}
