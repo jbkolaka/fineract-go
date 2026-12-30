@@ -1,2 +1,17 @@
-// Source: fineract-core/src/main/java/org/apache/fineract/infrastructure/configuration/data/GlobalConfigurationData.java
 package data
+
+// GlobalConfigurationData mirrors
+// org.apache.fineract.infrastructure.configuration.data.GlobalConfigurationData.
+type GlobalConfigurationData struct {
+	ID          int64  `json:"id"`
+	Name        string `json:"name"`
+	Enabled     bool   `json:"enabled"`
+	Value       *int64 `json:"value,omitempty"`
+	StringValue string `json:"stringValue,omitempty"`
+	Description string `json:"description,omitempty"`
+	TrapDoor    bool   `json:"trapDoor"`
+}
+
+func (d *GlobalConfigurationData) IsEnabled() bool {
+	return d != nil && d.Enabled
+}

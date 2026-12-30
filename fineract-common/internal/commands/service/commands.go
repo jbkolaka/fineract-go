@@ -11,11 +11,12 @@ type PortfolioCommandSourceWritePlatformService interface {
 
 // CommandWrapper describes a write command.
 type CommandWrapper struct {
-	EntityName  string
-	ActionName  string
-	EntityID    int64
-	SubEntityID int64
-	JSON        string
+	EntityName          string
+	ActionName          string
+	EntityID            int64
+	SubEntityID         int64
+	ExternalServiceName string
+	JSON                string
 }
 
 // CommandWrapperBuilder builds CommandWrapper values.
@@ -119,5 +120,19 @@ func (b *CommandWrapperBuilder) DeleteCodeValueByCodeName(codeName string, codeI
 	b.wrapper.ActionName = "DELETE"
 	b.wrapper.EntityID = codeID
 	b.wrapper.SubEntityID = codeValueID
+	return b
+}
+
+func (b *CommandWrapperBuilder) UpdateExternalServiceProperties(serviceName string) *CommandWrapperBuilder {
+	b.wrapper.EntityName = "EXTERNALSERVICE"
+	b.wrapper.ActionName = "UPDATE"
+	b.wrapper.ExternalServiceName = serviceName
+	return b
+}
+
+func (b *CommandWrapperBuilder) UpdateGlobalConfiguration(id int64) *CommandWrapperBuilder {
+	b.wrapper.EntityName = "GLOBALCONFIGURATION"
+	b.wrapper.ActionName = "UPDATE"
+	b.wrapper.EntityID = id
 	return b
 }
