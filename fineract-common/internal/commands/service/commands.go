@@ -11,10 +11,11 @@ type PortfolioCommandSourceWritePlatformService interface {
 
 // CommandWrapper describes a write command.
 type CommandWrapper struct {
-	EntityName string
-	ActionName string
-	EntityID   int64
-	JSON       string
+	EntityName  string
+	ActionName  string
+	EntityID    int64
+	SubEntityID int64
+	JSON        string
 }
 
 // CommandWrapperBuilder builds CommandWrapper values.
@@ -53,4 +54,70 @@ func (b *CommandWrapperBuilder) WithJSON(json string) *CommandWrapperBuilder {
 
 func (b *CommandWrapperBuilder) Build() *CommandWrapper {
 	return b.wrapper
+}
+
+func (b *CommandWrapperBuilder) CreateCode() *CommandWrapperBuilder {
+	b.wrapper.EntityName = "CODE"
+	b.wrapper.ActionName = "CREATE"
+	return b
+}
+
+func (b *CommandWrapperBuilder) UpdateCode(id int64) *CommandWrapperBuilder {
+	b.wrapper.EntityName = "CODE"
+	b.wrapper.ActionName = "UPDATE"
+	b.wrapper.EntityID = id
+	return b
+}
+
+func (b *CommandWrapperBuilder) DeleteCode(id int64) *CommandWrapperBuilder {
+	b.wrapper.EntityName = "CODE"
+	b.wrapper.ActionName = "DELETE"
+	b.wrapper.EntityID = id
+	return b
+}
+
+func (b *CommandWrapperBuilder) CreateCodeValue(codeID int64) *CommandWrapperBuilder {
+	b.wrapper.EntityName = "CODEVALUE"
+	b.wrapper.ActionName = "CREATE"
+	b.wrapper.EntityID = codeID
+	return b
+}
+
+func (b *CommandWrapperBuilder) UpdateCodeValueByID(codeID, codeValueID int64) *CommandWrapperBuilder {
+	b.wrapper.EntityName = "CODEVALUE"
+	b.wrapper.ActionName = "UPDATE"
+	b.wrapper.EntityID = codeID
+	b.wrapper.SubEntityID = codeValueID
+	return b
+}
+
+func (b *CommandWrapperBuilder) DeleteCodeValueByID(codeID, codeValueID int64) *CommandWrapperBuilder {
+	b.wrapper.EntityName = "CODEVALUE"
+	b.wrapper.ActionName = "DELETE"
+	b.wrapper.EntityID = codeID
+	b.wrapper.SubEntityID = codeValueID
+	return b
+}
+
+func (b *CommandWrapperBuilder) CreateCodeValueByCodeName(codeID int64, codeName string) *CommandWrapperBuilder {
+	b.wrapper.EntityName = "CODEVALUE"
+	b.wrapper.ActionName = "CREATE"
+	b.wrapper.EntityID = codeID
+	return b
+}
+
+func (b *CommandWrapperBuilder) UpdateCodeValueByCodeName(codeName string, codeID, codeValueID int64) *CommandWrapperBuilder {
+	b.wrapper.EntityName = "CODEVALUE"
+	b.wrapper.ActionName = "UPDATE"
+	b.wrapper.EntityID = codeID
+	b.wrapper.SubEntityID = codeValueID
+	return b
+}
+
+func (b *CommandWrapperBuilder) DeleteCodeValueByCodeName(codeName string, codeID, codeValueID int64) *CommandWrapperBuilder {
+	b.wrapper.EntityName = "CODEVALUE"
+	b.wrapper.ActionName = "DELETE"
+	b.wrapper.EntityID = codeID
+	b.wrapper.SubEntityID = codeValueID
+	return b
 }
