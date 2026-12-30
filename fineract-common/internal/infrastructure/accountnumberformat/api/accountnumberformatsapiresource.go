@@ -1,15 +1,12 @@
 package accountnumberformat
 
 import (
-	"github.com/jbkolaka/fineract-go/batch-cob/internal/commands/domain"
-	commandsservice "github.com/jbkolaka/fineract-go/batch-cob/internal/commands/service"
+	commandsservice "github.com/jbkolaka/fineract-go/fineract-common/internal/commands/service"
 	investordata "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/accountnumberformat/data"
 	accountnumberformatdomain "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/accountnumberformat/domain"
 	accountnumberformatservice "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/accountnumberformat/service"
 	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/api"
 	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/data"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/serialization"
-	securityservice "github.com/jbkolaka/fineract-go/identity-access/internal/infrastructure/security/service"
 )
 
 // AccountNumberFormatsApiResource exposes the REST endpoints for account number
@@ -24,16 +21,39 @@ import (
 //	POST   {resourceRelativeURL}
 //	PUT    {resourceRelativeURL}/{accountNumberFormatId}
 //	DELETE {resourceRelativeURL}/{accountNumberFormatId}
+//
+// URIInfo carries query parameters for API resource methods.
+type URIInfo struct {
+	params map[string]string
+}
+
+func (u *URIInfo) QueryParameters() map[string]string {
+	if u == nil {
+		return nil
+	}
+	return u.params
+}
+
+// AuthenticatedUser is the minimal authenticated-user contract used by the resource.
+type AuthenticatedUser interface {
+	ValidateHasReadPermission(resourceType string) error
+}
+
+// PlatformSecurityContext resolves the authenticated user for the request.
+type PlatformSecurityContext interface {
+	AuthenticatedUser() AuthenticatedUser
+}
+
 type AccountNumberFormatsApiResource struct {
-	context                                securityservice.PlatformSecurityContext
-	accountNumberFormatReadPlatformService AccountNumberFormatReadPlatformService
+	context                                PlatformSecurityContext
+	accountNumberFormatReadPlatformService accountnumberformatservice.AccountNumberFormatReadPlatformService
 	apiRequestParameterHelper              *api.ApiRequestParameterHelper
 	commandsSourceWritePlatformService     commandsservice.PortfolioCommandSourceWritePlatformService
 }
 
 func NewAccountNumberFormatsApiResource(
-	context securityservice.PlatformSecurityContext,
-	accountNumberFormatReadPlatformService AccountNumberFormatReadPlatformService,
+	context PlatformSecurityContext,
+	accountNumberFormatReadPlatformService accountnumberformatservice.AccountNumberFormatReadPlatformService,
 	apiRequestParameterHelper *api.ApiRequestParameterHelper,
 	commandsSourceWritePlatformService commandsservice.PortfolioCommandSourceWritePlatformService,
 ) *AccountNumberFormatsApiResource {
@@ -77,8 +97,8 @@ func (r *AccountNumberFormatsApiResource) RetrieveOne(uriInfo *URIInfo, accountN
 		return nil, err
 	}
 	if settings.IsTemplate() {
-		templateData, err := r.accountNumberFormatReadPlatformService.RetrieveTemplate(
-			accountnumberformatdomain.EntityAccountTypeFromInt(int(accountNumberFormatData.AccountType.ID())))
+		entityAccountType := accountnumberformatdomain.EntityAccountTypeFromInt(int(accountNumberFormatData.AccountType.ID()))
+		templateData, err := r.accountNumberFormatReadPlatformService.RetrieveTemplate(&entityAccountType)
 		if err != nil {
 			return nil, err
 		}

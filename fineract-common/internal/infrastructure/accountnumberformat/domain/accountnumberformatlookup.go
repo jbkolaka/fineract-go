@@ -1,2 +1,6 @@
-// Source: fineract-core/src/main/java/org/apache/fineract/infrastructure/accountnumberformat/domain/AccountNumberFormatLookup.java
 package domain
+
+// AccountNumberFormatLookup looks up an AccountNumberFormat by entity type.
+type AccountNumberFormatLookup interface {
+	FindByAccountType(entityAccountType EntityAccountType) (*AccountNumberFormat, error)
+}

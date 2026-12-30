@@ -4,10 +4,16 @@ import (
 	"strings"
 
 	accountnumberformatdomain "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/accountnumberformat/domain"
-	accountnumberformatservice "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/accountnumberformat/service"
 	coredata "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/data"
 	coreexception "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/exception"
 	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/serialization"
+)
+
+const (
+	accountTypeParamName     = "accountType"
+	prefixTypeParamName      = "prefixType"
+	prefixCharacterParamName = "prefixCharacter"
+	entityName               = "accountNumberFormat"
 )
 
 // AccountNumberFormatDataValidator validates account number format requests.
@@ -17,14 +23,14 @@ type AccountNumberFormatDataValidator struct {
 
 var (
 	accountNumberFormatCreateRequestDataParameters = map[string]struct{}{
-		accountnumberformatservice.AccountTypeParamName:     {},
-		accountnumberformatservice.PrefixTypeParamName:      {},
-		accountnumberformatservice.PrefixCharacterParamName: {},
+		accountTypeParamName:     {},
+		prefixTypeParamName:      {},
+		prefixCharacterParamName: {},
 	}
 
 	accountNumberFormatUpdateRequestDataParameters = map[string]struct{}{
-		accountnumberformatservice.PrefixTypeParamName:      {},
-		accountnumberformatservice.PrefixCharacterParamName: {},
+		prefixTypeParamName:      {},
+		prefixCharacterParamName: {},
 	}
 )
 
@@ -47,21 +53,21 @@ func (v *AccountNumberFormatDataValidator) ValidateForCreate(json string) error 
 	var dataValidationErrors []*coredata.APIParameterError
 
 	baseDataValidator := coredata.NewDataValidatorBuilder(&dataValidationErrors).
-		Resource(accountnumberformatservice.EntityName)
+		Resource(entityName)
 
-	accountType := v.fromAPIJSONHelper.ExtractIntegerSansLocaleNamed(accountnumberformatservice.AccountTypeParamName, element)
-	baseDataValidator.Reset().Parameter(accountnumberformatservice.AccountTypeParamName).Value(accountType).NotNull().
+	accountType := v.fromAPIJSONHelper.ExtractIntegerSansLocaleNamed(accountTypeParamName, element)
+	baseDataValidator.Reset().Parameter(accountTypeParamName).Value(accountType).NotNull().
 		IntegerGreaterThanZero().InMinMaxRange(accountnumberformatdomain.EntityAccountTypeMinValue(), accountnumberformatdomain.EntityAccountTypeMaxValue())
 
-	if v.fromAPIJSONHelper.ParameterExists(accountnumberformatservice.PrefixTypeParamName, element) {
-		prefixType := v.fromAPIJSONHelper.ExtractIntegerSansLocaleNamed(accountnumberformatservice.PrefixTypeParamName, element)
+	if v.fromAPIJSONHelper.ParameterExists(prefixTypeParamName, element) {
+		prefixType := v.fromAPIJSONHelper.ExtractIntegerSansLocaleNamed(prefixTypeParamName, element)
 		dataValidatorForValidatingPrefixType := baseDataValidator.Reset().
-			Parameter(accountnumberformatservice.PrefixTypeParamName).Value(prefixType).NotNull().IntegerGreaterThanZero()
+			Parameter(prefixTypeParamName).Value(prefixType).NotNull().IntegerGreaterThanZero()
 
 		if prefixType == accountnumberformatdomain.AccountNumberPrefixTypePrefixShortName.Value() {
-			prefixCharacter := v.fromAPIJSONHelper.ExtractStringNamed(accountnumberformatservice.PrefixCharacterParamName, element)
+			prefixCharacter := v.fromAPIJSONHelper.ExtractStringNamed(prefixCharacterParamName, element)
 
-			baseDataValidator.Reset().Parameter(accountnumberformatservice.PrefixCharacterParamName).Value(prefixCharacter).
+			baseDataValidator.Reset().Parameter(prefixCharacterParamName).Value(prefixCharacter).
 				NotBlank()
 		}
 
@@ -70,8 +76,8 @@ func (v *AccountNumberFormatDataValidator) ValidateForCreate(json string) error 
 		// do not exist for both entity type and prefix type.
 		areAccountTypeAndPrefixTypeValid := true
 		for _, apiParameterError := range dataValidationErrors {
-			if strings.EqualFold(apiParameterError.ParameterName, accountnumberformatservice.AccountTypeParamName) ||
-				strings.EqualFold(apiParameterError.ParameterName, accountnumberformatservice.PrefixTypeParamName) {
+			if strings.EqualFold(apiParameterError.ParameterName, accountTypeParamName) ||
+				strings.EqualFold(apiParameterError.ParameterName, prefixTypeParamName) {
 				areAccountTypeAndPrefixTypeValid = false
 			}
 		}
@@ -130,14 +136,14 @@ func (v *AccountNumberFormatDataValidator) ValidateForUpdate(json string, entity
 	var dataValidationErrors []*coredata.APIParameterError
 
 	baseDataValidator := coredata.NewDataValidatorBuilder(&dataValidationErrors).
-		Resource(accountnumberformatservice.EntityName)
+		Resource(entityName)
 
 	atLeastOneParameterPassedForUpdate := false
-	if v.fromAPIJSONHelper.ParameterExists(accountnumberformatservice.PrefixTypeParamName, element) {
+	if v.fromAPIJSONHelper.ParameterExists(prefixTypeParamName, element) {
 		atLeastOneParameterPassedForUpdate = true
 		validAccountNumberPrefixes := v.DetermineValidAccountNumberPrefixes(entityAccountType)
-		prefixType := v.fromAPIJSONHelper.ExtractIntegerSansLocaleNamed(accountnumberformatservice.PrefixTypeParamName, element)
-		baseDataValidator.Reset().Parameter(accountnumberformatservice.PrefixTypeParamName).Value(prefixType).NotNull().
+		prefixType := v.fromAPIJSONHelper.ExtractIntegerSansLocaleNamed(prefixTypeParamName, element)
+		baseDataValidator.Reset().Parameter(prefixTypeParamName).Value(prefixType).NotNull().
 			IntegerGreaterThanZero().IsOneOfTheseValues(validAccountNumberPrefixes)
 	}
 
