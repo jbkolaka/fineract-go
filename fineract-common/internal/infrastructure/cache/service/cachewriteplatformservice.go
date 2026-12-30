@@ -1,2 +1,10 @@
-// Source: fineract-core/src/main/java/org/apache/fineract/infrastructure/cache/service/CacheWritePlatformService.java
-package service
+package cacheservice
+
+import (
+	cachedomain "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/cache/domain"
+)
+
+// CacheWritePlatformService writes cache configuration.
+type CacheWritePlatformService interface {
+	SwitchToCache(cacheType cachedomain.CacheType) (map[string]interface{}, error)
+}

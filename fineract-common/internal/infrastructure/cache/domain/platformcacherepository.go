@@ -1,2 +1,7 @@
-// Source: fineract-core/src/main/java/org/apache/fineract/infrastructure/cache/domain/PlatformCacheRepository.java
 package domain
+
+// PlatformCacheRepository is the repository for PlatformCache.
+type PlatformCacheRepository interface {
+	JpaRepository[*PlatformCache, int64]
+	JpaSpecificationExecutor[*PlatformCache]
+}

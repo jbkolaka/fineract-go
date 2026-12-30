@@ -1,2 +1,6 @@
-// Source: fineract-core/src/main/java/org/apache/fineract/infrastructure/cache/data/CacheSwitchRequest.java
 package data
+
+// CacheSwitchRequest is the request body for switching the cache.
+type CacheSwitchRequest struct {
+	CacheType *int `json:"cacheType" validate:"required"`
+}
