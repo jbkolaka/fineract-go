@@ -1,10 +1,12 @@
 package service
 
-import configurationdata "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/configuration/data"
+import (
+	configurationdata "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/configuration/data"
+)
 
-// ConfigurationReadPlatformService reads global configuration properties.
+// ConfigurationReadPlatformService reads global configuration.
 type ConfigurationReadPlatformService interface {
-	RetrieveGlobalConfiguration(survey bool) (*configurationdata.GlobalConfigurationData, error)
 	RetrieveGlobalConfigurationByID(configID int64) (*configurationdata.GlobalConfigurationPropertyData, error)
 	RetrieveGlobalConfigurationByName(name string) (*configurationdata.GlobalConfigurationPropertyData, error)
+	RetrieveGlobalConfiguration(survey bool) (*configurationdata.GlobalConfigurationData, error)
 }

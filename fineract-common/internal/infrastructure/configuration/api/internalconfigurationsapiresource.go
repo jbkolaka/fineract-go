@@ -60,7 +60,7 @@ func (r *InternalConfigurationsApiResource) UpdateGlobalConfiguration(configName
 	if err := r.repository.Save(config); err != nil {
 		return err
 	}
-	log.Printf("warn: Config %s updated to %d", config.Name(), config.Value())
+	log.Printf("warn: Config %s updated to %d", config.Name, config.Value)
 	if err := r.repository.RemoveFromCache(); err != nil {
 		return err
 	}
