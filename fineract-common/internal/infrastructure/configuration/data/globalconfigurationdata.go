@@ -1,5 +1,7 @@
 package data
 
+import "time"
+
 // GlobalConfigurationData mirrors
 // org.apache.fineract.infrastructure.configuration.data.GlobalConfigurationData.
 type GlobalConfigurationData struct {
@@ -7,6 +9,7 @@ type GlobalConfigurationData struct {
 	Name        string `json:"name"`
 	Enabled     bool   `json:"enabled"`
 	Value       *int64 `json:"value,omitempty"`
+	DateValue   *time.Time `json:"dateValue,omitempty"`
 	StringValue string `json:"stringValue,omitempty"`
 	Description string `json:"description,omitempty"`
 	TrapDoor    bool   `json:"trapDoor"`
@@ -14,4 +17,8 @@ type GlobalConfigurationData struct {
 
 func (d *GlobalConfigurationData) IsEnabled() bool {
 	return d != nil && d.Enabled
+}
+
+func NewGlobalConfigurationData(properties []*GlobalConfigurationPropertyData) *GlobalConfigurationData {
+	return &GlobalConfigurationData{}
 }

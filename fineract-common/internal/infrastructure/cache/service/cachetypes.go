@@ -13,6 +13,25 @@ func NewConcurrentMapCache(name string) *ConcurrentMapCache {
 	return &ConcurrentMapCache{name: name, entries: make(map[any]any)}
 }
 
+func (c *ConcurrentMapCache) Get(key any) (any, bool) {
+	c.mu.RLock()
+	defer c.mu.RUnlock()
+	v, ok := c.entries[key]
+	return v, ok
+}
+
+func (c *ConcurrentMapCache) Put(key, value any) {
+	c.mu.Lock()
+	c.entries[key] = value
+	c.mu.Unlock()
+}
+
+func (c *ConcurrentMapCache) Evict(key any) {
+	c.mu.Lock()
+	delete(c.entries, key)
+	c.mu.Unlock()
+}
+
 func (c *ConcurrentMapCache) Clear() {
 	c.mu.Lock()
 	c.entries = make(map[any]any)
@@ -21,7 +40,10 @@ func (c *ConcurrentMapCache) Clear() {
 
 type noOpCache struct{}
 
-func (*noOpCache) Clear() {}
+func (*noOpCache) Get(any) (any, bool) { return nil, false }
+func (*noOpCache) Put(any, any)        {}
+func (*noOpCache) Evict(any)           {}
+func (*noOpCache) Clear()              {}
 
 type noOpCacheManager struct {
 	cache noOpCache

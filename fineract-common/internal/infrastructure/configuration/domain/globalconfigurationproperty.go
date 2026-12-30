@@ -1,86 +1,98 @@
 package domain
 
-// GlobalConfigurationPrimitiveProperty mirrors the persistent
-// GlobalConfigurationProperty entity.
+import (
+	"time"
+
+	configurationdata "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/configuration/data"
+)
+
+// GlobalConfigurationProperty is the persistent entity for global configuration
+// properties.
 type GlobalConfigurationProperty struct {
 	ID          int64
-	name        string
-	enabled     bool
-	value       *int64
-	description string
-	trapDoor    bool
-	stringValue *string
+	Name        string
+	Enabled     bool
+	Value       *int64
+	DateValue   *time.Time
+	Description string
+	TrapDoor    bool
+	StringValue *string
 }
 
 func NewGlobalConfigurationProperty(id int64, name string, enabled bool, value *int64, description string, trapDoor bool, stringValue *string) *GlobalConfigurationProperty {
 	return &GlobalConfigurationProperty{
 		ID:          id,
-		name:        name,
-		enabled:     enabled,
-		value:       value,
-		description: description,
-		trapDoor:    trapDoor,
-		stringValue: stringValue,
-	}
-}
-
-func (p *GlobalConfigurationProperty) Name() string {
-	if p == nil {
-		return ""
-	}
-	return p.name
-}
-
-func (p *GlobalConfigurationProperty) Value() int64 {
-	if p == nil || p.value == nil {
-		return 0
-	}
-	return *p.value
-}
-
-func (p *GlobalConfigurationProperty) ValuePtr() *int64 {
-	if p == nil {
-		return nil
-	}
-	return p.value
-}
-
-func (p *GlobalConfigurationProperty) SetValue(value *int64) {
-	if p != nil {
-		p.value = value
+		Name:        name,
+		Enabled:     enabled,
+		Value:       value,
+		Description: description,
+		TrapDoor:    trapDoor,
+		StringValue: stringValue,
 	}
 }
 
 func (p *GlobalConfigurationProperty) IsEnabled() bool {
-	return p != nil && p.enabled
+	return p != nil && p.Enabled
+}
+
+func (p *GlobalConfigurationProperty) IsTrapDoor() bool {
+	return p != nil && p.TrapDoor
 }
 
 func (p *GlobalConfigurationProperty) SetEnabled(enabled bool) {
 	if p != nil {
-		p.enabled = enabled
+		p.Enabled = enabled
 	}
 }
 
-func (p *GlobalConfigurationProperty) StringValue() *string {
-	if p == nil {
-		return nil
+func (p *GlobalConfigurationProperty) SetValue(value *int64) {
+	if p != nil {
+		p.Value = value
 	}
-	return p.stringValue
 }
 
 func (p *GlobalConfigurationProperty) SetStringValue(value *string) {
 	if p != nil {
-		p.stringValue = value
+		p.StringValue = value
 	}
 }
 
-func (p *GlobalConfigurationProperty) Description() string {
+func (p *GlobalConfigurationProperty) SetDateValue(dateValue *time.Time) {
+	if p != nil {
+		p.DateValue = dateValue
+	}
+}
+
+// ToData converts the domain entity into its data representation.
+func (p *GlobalConfigurationProperty) ToData() *configurationdata.GlobalConfigurationPropertyData {
 	if p == nil {
-		return ""
+		return nil
 	}
-	return p.description
+	data := &configurationdata.GlobalConfigurationPropertyData{
+		ID:          p.ID,
+		Name:        p.Name,
+		Enabled:     p.Enabled,
+		Description: p.Description,
+		TrapDoor:    p.TrapDoor,
+	}
+	if p.Value != nil {
+		data.Value = p.Value
+	}
+	if p.DateValue != nil {
+		data.DateValue = p.DateValue
+	}
+	if p.StringValue != nil {
+		data.StringValue = *p.StringValue
+	}
+	return data
 }
 
-func (p *GlobalConfigurationProperty) IsTrapDoor() bool {
-	return p != nil && p.trapDoor
+// GlobalConfigurationPropertyNewSurveyConfiguration creates a new survey
+// configuration property.
+func GlobalConfigurationPropertyNewSurveyConfiguration(name string) *GlobalConfigurationProperty {
+	return &GlobalConfigurationProperty{
+		Name:    name,
+		Enabled: true,
+		TrapDoor: true,
+	}
 }

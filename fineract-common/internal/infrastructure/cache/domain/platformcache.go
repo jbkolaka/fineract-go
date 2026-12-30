@@ -31,3 +31,9 @@ func (c *PlatformCache) IsDistributedCacheEnabled() bool {
 	}
 	return CacheTypeFromInt(*c.CacheType).IsDistributedCache()
 }
+
+func (c *PlatformCache) SetCacheType(t *int) {
+	if t != nil {
+		c.CacheType = t
+	}
+}

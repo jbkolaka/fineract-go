@@ -11,16 +11,11 @@ import (
 
 const cacheTypeParameter = "cacheType"
 
-// CacheManager is the cache manager abstraction (Spring's CacheManager).
-type CacheManager interface {
-	GetCache(name string) Cache
-	GetCacheNames() []string
-}
+// CacheManager aliases the domain cache manager abstraction.
+type CacheManager = cachedomain.CacheManager
 
-// Cache is the cache abstraction (Spring's Cache).
-type Cache interface {
-	Clear()
-}
+// Cache aliases the domain cache abstraction.
+type Cache = cachedomain.Cache
 
 // RuntimeDelegatingCacheManager delegates to the real CacheManager to use.
 //
