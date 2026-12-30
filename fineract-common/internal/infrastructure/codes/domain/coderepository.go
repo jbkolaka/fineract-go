@@ -1,2 +1,9 @@
-// Source: fineract-core/src/main/java/org/apache/fineract/infrastructure/codes/domain/CodeRepository.java
 package domain
+
+// CodeRepository is the repository for Code.
+type CodeRepository interface {
+	JpaRepository[*Code, int64]
+	JpaSpecificationExecutor[*Code]
+
+	FindOneByName(name string) (*Code, error)
+}
