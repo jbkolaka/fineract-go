@@ -1,0 +1,2 @@
+// Source: fineract-core/src/main/java/org/apache/fineract/portfolio/client/contract/ClientSavingsReadService.java
+package contract

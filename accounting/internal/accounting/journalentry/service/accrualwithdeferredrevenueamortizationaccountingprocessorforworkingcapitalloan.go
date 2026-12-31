@@ -1,0 +1,4 @@
+package service
+
+// AccrualWithDeferredRevenueAmortizationAccountingProcessorForWorkingCapitalLoan mirrors the Java class of the same name.
+type AccrualWithDeferredRevenueAmortizationAccountingProcessorForWorkingCapitalLoan struct{}

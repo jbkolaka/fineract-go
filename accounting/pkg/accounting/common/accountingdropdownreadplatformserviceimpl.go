@@ -1,0 +1,4 @@
+package common
+
+// AccountingDropdownReadPlatformServiceImpl mirrors AccountingDropdownReadPlatformServiceImpl.
+type AccountingDropdownReadPlatformServiceImpl struct{}

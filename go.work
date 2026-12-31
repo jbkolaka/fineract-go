@@ -1,0 +1,15 @@
+go 1.27.0
+
+use (
+	./account-transfer
+	./accounting
+	./batch-cob
+	./charges-pricing
+	./client-organisation
+	./fineract-common
+	./identity-access
+	./loan
+	./notifications-events
+	./reporting
+	./savings-shares
+)
