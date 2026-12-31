@@ -7,6 +7,7 @@ import (
 	"testing"
 	"time"
 
+	businessdateData "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/businessdate/data/service"
 	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/businessdate/domain"
 	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/businessdate/mapper"
 )
@@ -86,7 +87,7 @@ func TestUpdateBusinessDateAndAdjustCOBDateAtomically(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	input := BusinessDateDTO{
+	input := businessdateData.BusinessDateDTO{
 		Type: domain.BusinessDateTypeBusinessDate, Date: testDate(2025, time.March, 10),
 	}
 	if _, err := writeService.UpdateBusinessDate(ctx, input); err == nil {
@@ -119,7 +120,7 @@ func TestBusinessDateDisabledAndReadFallback(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	_, err = writeService.UpdateBusinessDate(ctx, BusinessDateDTO{
+	_, err = writeService.UpdateBusinessDate(ctx, businessdateData.BusinessDateDTO{
 		Type: domain.BusinessDateTypeBusinessDate, Date: tenantDate,
 	})
 	var actionErr interface{ Status() int }
@@ -127,7 +128,7 @@ func TestBusinessDateDisabledAndReadFallback(t *testing.T) {
 		t.Fatalf("expected forbidden business-date action, got %v", err)
 	}
 
-	readService, err := NewBusinessDateReadPlatformService(repository, structMapper(), staticBusinessDateConfiguration{}, provider)
+	readService, err := NewBusinessDateReadPlatformService(repository, mapper.BusinessDateMapper{}, staticBusinessDateConfiguration{}, provider)
 	if err != nil {
 		t.Fatal(err)
 	}

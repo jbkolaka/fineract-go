@@ -1,6 +1,6 @@
 package exception
 
-import "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/exception"
+import exception "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/exception"
 
 // ExternalAssetOwnerDuplicateException is thrown when an external asset owner
 // with the given external id already exists.

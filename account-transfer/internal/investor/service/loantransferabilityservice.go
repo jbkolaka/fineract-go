@@ -3,7 +3,7 @@ package service
 import (
 	investordata "github.com/jbkolaka/fineract-go/account-transfer/internal/investor/data"
 	investordomain "github.com/jbkolaka/fineract-go/account-transfer/internal/investor/domain"
-	loandomain "github.com/jbkolaka/fineract-go/loan/internal/portfolio/loanaccount/domain"
+	loandomain "github.com/jbkolaka/fineract-go/loan/pkg/portfolio/loanaccount/domain"
 )
 
 // LoanTransferabilityService determines whether a loan can be transferred to an

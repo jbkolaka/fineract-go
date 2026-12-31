@@ -5,10 +5,10 @@ import (
 
 	configurationallowedvalues "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/configuration/allowedvalues"
 	configurationconstants "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/configuration/constants"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/api"
-	coredata "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/data"
-	coreexception "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/exception"
-	coreserialization "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/serialization"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/api"
+	coredata "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/data"
+	coreexception "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/exception"
+	coreserialization "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/serialization"
 )
 
 // GlobalConfigurationDataValidator validates global configuration requests.

@@ -14,7 +14,7 @@ import (
 	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/contentstore/policy"
 	contentstoreutil "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/contentstore/util"
 	finconfig "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/config"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/service"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/service"
 )
 
 // FileContentStoreService is a file system based content store.

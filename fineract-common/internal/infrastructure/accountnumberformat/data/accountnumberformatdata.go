@@ -1,7 +1,7 @@
 package data
 
 import (
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/data"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/data"
 )
 
 // AccountNumberFormatData holds an account number format and its template options.

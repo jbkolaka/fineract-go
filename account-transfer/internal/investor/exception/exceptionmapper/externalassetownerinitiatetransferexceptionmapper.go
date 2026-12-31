@@ -5,8 +5,8 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/data"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/exception"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/data"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/exception"
 	"github.com/jbkolaka/fineract-go/account-transfer/internal/investor/exception"
 )
 

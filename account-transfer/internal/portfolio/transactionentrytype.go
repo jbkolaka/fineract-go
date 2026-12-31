@@ -1,7 +1,7 @@
 package portfolio
 
 import (
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/data"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/data"
 )
 
 // TransactionEntryType represents the type of a transaction entry.

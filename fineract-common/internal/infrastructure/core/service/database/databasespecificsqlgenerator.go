@@ -2,7 +2,7 @@ package database
 
 import (
 	"math/big"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/service"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/service"
 	"regexp"
 	"strings"
 )

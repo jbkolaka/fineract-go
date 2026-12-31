@@ -5,19 +5,19 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/jbkolaka/fineract-go/batch-cob/internal/cob/data"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/api"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/data"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/exception"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/jpa"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/serialization"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/service"
+	"github.com/jbkolaka/fineract-go/batch-cob/pkg/cob/data"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/api"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/data"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/exception"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/jpa"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/serialization"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/service"
 	investordata "github.com/jbkolaka/fineract-go/account-transfer/internal/investor/data"
 	investordomain "github.com/jbkolaka/fineract-go/account-transfer/internal/investor/domain"
 	investorexception "github.com/jbkolaka/fineract-go/account-transfer/internal/investor/exception"
 	investorserialization "github.com/jbkolaka/fineract-go/account-transfer/internal/investor/serialization"
-	loandomain "github.com/jbkolaka/fineract-go/loan/internal/portfolio/loanaccount/domain"
-	loandomexception "github.com/jbkolaka/fineract-go/loan/internal/portfolio/loanaccount/exception"
+	loandomain "github.com/jbkolaka/fineract-go/loan/pkg/portfolio/loanaccount/domain"
+	loandomexception "github.com/jbkolaka/fineract-go/loan/pkg/portfolio/loanaccount/exception"
 )
 
 // ExternalAssetOwnersWriteServiceImpl implements ExternalAssetOwnersWriteService.

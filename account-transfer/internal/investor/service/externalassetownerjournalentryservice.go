@@ -1,5 +1,5 @@
+// Source: fineract-investor/src/main/java/org/apache/fineract/investor/service/ExternalAssetOwnerJournalEntryService.java
 package service
 
-// ExternalAssetOwnerJournalEntryService is a marker interface for the external
-// asset owner journal entry service.
+// ExternalAssetOwnerJournalEntryService mirrors org.apache.fineract.investor.service.ExternalAssetOwnerJournalEntryService.
 type ExternalAssetOwnerJournalEntryService interface{}

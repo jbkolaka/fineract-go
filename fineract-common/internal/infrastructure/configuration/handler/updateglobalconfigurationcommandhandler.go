@@ -2,8 +2,8 @@ package handler
 
 import (
 	configurationservice "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/configuration/service"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/api"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/data"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/api"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/data"
 	commandshandler "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/handler"
 )
 

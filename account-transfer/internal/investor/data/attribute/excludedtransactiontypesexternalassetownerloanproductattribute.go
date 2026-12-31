@@ -3,7 +3,7 @@ package attribute
 import (
 	"strings"
 
-	"github.com/jbkolaka/fineract-go/loan/internal/portfolio/loanaccount/domain"
+	loandomain "github.com/jbkolaka/fineract-go/loan/pkg/portfolio/loanaccount/domain"
 )
 
 // ExcludedTransactionTypesExternalAssetOwnerLoanProductAttribute is a multi-value

@@ -3,16 +3,16 @@ package journalentryservice
 import (
 	"time"
 
-	"github.com/jbkolaka/fineract-go/accounting/internal/accounting/closure/domain"
-	"github.com/jbkolaka/fineract-go/accounting/internal/accounting/common"
-	"github.com/jbkolaka/fineract-go/accounting/internal/accounting/financialactivityaccount/domain"
-	"github.com/jbkolaka/fineract-go/accounting/internal/accounting/glaccount/domain"
-	"github.com/jbkolaka/fineract-go/accounting/internal/accounting/journalentry/domain"
-	"github.com/jbkolaka/fineract-go/accounting/internal/accounting/journalentry/exception"
-	"github.com/jbkolaka/fineract-go/accounting/internal/accounting/producttoaccountmapping/domain"
-	"github.com/jbkolaka/fineract-go/accounting/internal/accounting/producttoaccountmapping/exception"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/service"
-	"github.com/jbkolaka/fineract-go/client-organisation/internal/organisation/office/domain"
+	"github.com/jbkolaka/fineract-go/accounting/pkg/accounting/closure/domain"
+	"github.com/jbkolaka/fineract-go/accounting/pkg/accounting/common"
+	"github.com/jbkolaka/fineract-go/accounting/pkg/accounting/financialactivityaccount/domain"
+	"github.com/jbkolaka/fineract-go/accounting/pkg/accounting/glaccount/domain"
+	"github.com/jbkolaka/fineract-go/accounting/pkg/accounting/journalentry/domain"
+	"github.com/jbkolaka/fineract-go/accounting/pkg/accounting/journalentry/exception"
+	"github.com/jbkolaka/fineract-go/accounting/pkg/accounting/producttoaccountmapping/domain"
+	"github.com/jbkolaka/fineract-go/accounting/pkg/accounting/producttoaccountmapping/exception"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/service"
+	"github.com/jbkolaka/fineract-go/client-organisation/pkg/organisation/office/domain"
 	"github.com/jbkolaka/fineract-go/account-transfer/internal/portfolio"
 )
 

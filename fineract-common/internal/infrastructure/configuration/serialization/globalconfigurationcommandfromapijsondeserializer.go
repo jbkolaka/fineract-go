@@ -4,8 +4,8 @@ import (
 	"strings"
 
 	configurationcommand "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/configuration/command"
-	coreexception "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/exception"
-	coreserialization "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/serialization"
+	coreexception "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/exception"
+	coreserialization "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/serialization"
 )
 
 // GlobalConfigurationCommandFromApiJsonDeserializer is the deserializer for

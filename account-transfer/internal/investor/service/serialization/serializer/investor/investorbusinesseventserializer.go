@@ -4,14 +4,14 @@ import (
 	"errors"
 	"reflect"
 
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/service"
-	"github.com/jbkolaka/fineract-go/notifications-events/internal/infrastructure/event/business/domain"
-	"github.com/jbkolaka/fineract-go/notifications-events/internal/infrastructure/event/external/service/serialization/serializer"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/service"
+	"github.com/jbkolaka/fineract-go/notifications-events/pkg/infrastructure/event/business/domain"
+	"github.com/jbkolaka/fineract-go/notifications-events/pkg/infrastructure/event/external/service/serialization/serializer"
 	investordata "github.com/jbkolaka/fineract-go/account-transfer/internal/investor/data"
 	investordomain "github.com/jbkolaka/fineract-go/account-transfer/internal/investor/domain"
 	investorservice "github.com/jbkolaka/fineract-go/account-transfer/internal/investor/service"
-	"github.com/jbkolaka/fineract-go/client-organisation/internal/organisation/monetary/domain"
-	loandomain "github.com/jbkolaka/fineract-go/loan/internal/portfolio/loanaccount/domain"
+	"github.com/jbkolaka/fineract-go/client-organisation/pkg/organisation/monetary/domain"
+	loandomain "github.com/jbkolaka/fineract-go/loan/pkg/portfolio/loanaccount/domain"
 	"github.com/shopspring/decimal"
 )
 

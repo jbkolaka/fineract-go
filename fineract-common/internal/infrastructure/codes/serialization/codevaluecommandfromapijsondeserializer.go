@@ -5,9 +5,9 @@ import (
 
 	codeconstants "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/codes"
 
-	coredata "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/data"
-	coreexception "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/exception"
-	coreserialization "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/serialization"
+	coredata "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/data"
+	coreexception "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/exception"
+	coreserialization "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/serialization"
 )
 
 // CodeValueCommandFromApiJsonDeserializer is the deserializer for code value

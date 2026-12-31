@@ -5,7 +5,7 @@ import (
 
 	"github.com/jbkolaka/fineract-go/account-transfer/internal/investor/data/attribute"
 	investordomain "github.com/jbkolaka/fineract-go/account-transfer/internal/investor/domain"
-	loandomain "github.com/jbkolaka/fineract-go/loan/internal/portfolio/loanaccount/domain"
+	loandomain "github.com/jbkolaka/fineract-go/loan/pkg/portfolio/loanaccount/domain"
 )
 
 // CapitalizedIncomeAmortizationStrategyServiceImpl implements the capitalized

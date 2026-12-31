@@ -3,8 +3,8 @@ package search
 import (
 	"strings"
 
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/jpa"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/service"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/jpa"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/service"
 	"github.com/jbkolaka/fineract-go/account-transfer/internal/investor/domain"
 	"github.com/jbkolaka/fineract-go/account-transfer/internal/investor/service/search/domain"
 )

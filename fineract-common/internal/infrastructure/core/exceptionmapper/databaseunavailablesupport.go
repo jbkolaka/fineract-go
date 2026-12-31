@@ -3,7 +3,7 @@ package exceptionmapper
 import (
 	"log"
 
-	coredata "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/data"
+	coredata "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/data"
 )
 
 // DatabaseUnavailableSupport is the shared definition of the "database is not

@@ -4,8 +4,8 @@ import (
 	"log"
 	"net/http"
 
-	coredata "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/data"
-	coreexception "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/exception"
+	coredata "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/data"
+	coreexception "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/exception"
 )
 
 // BadCredentialsExceptionMapper maps BadCredentialsException to a 401 response.

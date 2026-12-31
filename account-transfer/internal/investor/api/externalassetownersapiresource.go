@@ -1,21 +1,21 @@
 package api
 
 import (
-	"github.com/jbkolaka/fineract-go/batch-cob/internal/batch/command"
-	"github.com/jbkolaka/fineract-go/batch-cob/internal/commands/domain"
-	"github.com/jbkolaka/fineract-go/batch-cob/internal/commands/service"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/data"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/domain"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/exception"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/serialization"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/service"
-	"github.com/jbkolaka/fineract-go/identity-access/internal/infrastructure/security/service"
+	"github.com/jbkolaka/fineract-go/batch-cob/pkg/batch/command"
+	"github.com/jbkolaka/fineract-go/batch-cob/pkg/commands/domain"
+	"github.com/jbkolaka/fineract-go/batch-cob/pkg/commands/service"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/data"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/domain"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/exception"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/serialization"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/service"
+	"github.com/jbkolaka/fineract-go/identity-access/pkg/infrastructure/security/service"
 	"github.com/jbkolaka/fineract-go/account-transfer/internal/investor/api/search"
 	"github.com/jbkolaka/fineract-go/account-transfer/internal/investor/data"
 	"github.com/jbkolaka/fineract-go/account-transfer/internal/investor/data/request"
 	"github.com/jbkolaka/fineract-go/account-transfer/internal/investor/service"
 	"github.com/jbkolaka/fineract-go/account-transfer/internal/investor/service/search/domain"
-	"github.com/jbkolaka/fineract-go/loan/internal/portfolio/loanaccount/service"
+	"github.com/jbkolaka/fineract-go/loan/pkg/portfolio/loanaccount/service"
 )
 
 const (

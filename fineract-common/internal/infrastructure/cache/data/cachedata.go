@@ -1,7 +1,7 @@
 package data
 
 import (
-	coredata "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/data"
+	coredata "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/data"
 )
 
 // CacheData represents a cache type and whether it is enabled.

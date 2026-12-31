@@ -4,8 +4,8 @@ import (
 	"log"
 	"net/http"
 
-	coredata "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/data"
-	coreexception "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/exception"
+	coredata "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/data"
+	coreexception "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/exception"
 )
 
 // InvalidJsonExceptionMapper maps InvalidJsonException to a 400 response.

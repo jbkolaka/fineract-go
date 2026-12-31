@@ -1,9 +1,9 @@
 package serialization
 
 import (
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/data"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/exception"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/serialization"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/data"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/exception"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/serialization"
 	"github.com/jbkolaka/fineract-go/account-transfer/internal/investor/data"
 	"github.com/jbkolaka/fineract-go/account-transfer/internal/investor/data/attribute"
 	"github.com/jbkolaka/fineract-go/account-transfer/internal/investor/exception"

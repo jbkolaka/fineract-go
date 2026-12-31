@@ -33,5 +33,3 @@ type WebServerApplicationContext interface {
 }
 
 func itoa(v int) string { return strconv.Itoa(v) }
-
-const FineractProfilesLiquibaseOnly = "liquibase-only"

@@ -3,8 +3,8 @@ package exception
 import (
 	"fmt"
 
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/domain"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/exception"
+	domain "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/domain"
+	exception "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/exception"
 )
 
 // ExternalAssetOwnerNotFoundException is thrown when an external asset owner

@@ -4,7 +4,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/service"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/service"
 	configurationexception "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/configuration/exception"
 	configurationdata "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/configuration/data"
 	gcmdomain "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/gcm/domain"

@@ -5,7 +5,7 @@ import (
 
 	configurationconstants "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/configuration/constants"
 	configurationdomain "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/configuration/domain"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/service"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/service"
 	monetarydomain "github.com/jbkolaka/fineract-go/fineract-common/internal/organisation/monetary/domain"
 )
 

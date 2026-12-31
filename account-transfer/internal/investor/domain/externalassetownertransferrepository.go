@@ -3,8 +3,8 @@ package domain
 import (
 	"time"
 
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/domain"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/service"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/domain"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/service"
 )
 
 // ExternalAssetOwnerTransferRepository is the repository for

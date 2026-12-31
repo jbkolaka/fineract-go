@@ -3,7 +3,7 @@ package domain
 import (
 	"time"
 
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/domain"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/domain"
 )
 
 // ExternalAssetOwnerTransfer represents an external asset owner transfer.

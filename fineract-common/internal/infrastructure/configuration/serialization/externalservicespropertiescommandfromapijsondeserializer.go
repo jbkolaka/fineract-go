@@ -4,8 +4,8 @@ import (
 	"strings"
 
 	configurationexception "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/configuration/exception"
-	coreexception "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/exception"
-	coreserialization "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/serialization"
+	coreexception "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/exception"
+	coreserialization "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/serialization"
 )
 
 // ExternalServicesPropertiesCommandFromApiJsonDeserializer is the deserializer

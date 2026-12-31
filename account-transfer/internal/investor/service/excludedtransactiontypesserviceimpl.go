@@ -2,7 +2,7 @@ package service
 
 import (
 	"github.com/jbkolaka/fineract-go/account-transfer/internal/investor/data/attribute"
-	loandomain "github.com/jbkolaka/fineract-go/loan/internal/portfolio/loanaccount/domain"
+	loandomain "github.com/jbkolaka/fineract-go/loan/pkg/portfolio/loanaccount/domain"
 )
 
 // ExcludedTransactionTypesServiceImpl implements ExcludedTransactionTypesService.

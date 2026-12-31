@@ -3,13 +3,13 @@ package service
 import (
 	"errors"
 
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/jpa"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/service"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/jpa"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/service"
 	investordata "github.com/jbkolaka/fineract-go/account-transfer/internal/investor/data"
 	"github.com/jbkolaka/fineract-go/account-transfer/internal/investor/data/attribute"
 	investordomain "github.com/jbkolaka/fineract-go/account-transfer/internal/investor/domain"
-	loanproductdomain "github.com/jbkolaka/fineract-go/loan/internal/portfolio/loanproduct/domain"
-	loanproductexception "github.com/jbkolaka/fineract-go/loan/internal/portfolio/loanproduct/exception"
+	loanproductdomain "github.com/jbkolaka/fineract-go/loan/pkg/portfolio/loanproduct/domain"
+	loanproductexception "github.com/jbkolaka/fineract-go/loan/pkg/portfolio/loanproduct/exception"
 )
 
 // ExternalAssetOwnerLoanProductAttributesReadServiceImpl implements

@@ -4,11 +4,11 @@ import (
 	"log"
 	"reflect"
 
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/service"
-	"github.com/jbkolaka/fineract-go/notifications-events/internal/infrastructure/event/external/service/serialization/mapper/support"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/service"
+	"github.com/jbkolaka/fineract-go/notifications-events/pkg/infrastructure/event/external/service/serialization/mapper/support"
 	"github.com/jbkolaka/fineract-go/account-transfer/internal/investor/domain"
 	"github.com/jbkolaka/fineract-go/account-transfer/internal/investor/service"
-	"github.com/jbkolaka/fineract-go/loan/internal/portfolio/loanaccount/domain"
+	"github.com/jbkolaka/fineract-go/loan/pkg/portfolio/loanaccount/domain"
 )
 
 // LoanTransactionDataV1Enricher enriches LoanTransactionDataV1 with the active

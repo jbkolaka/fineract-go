@@ -1,9 +1,9 @@
 package service
 
 import (
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/api"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/data"
-	"github.com/jbkolaka/fineract-go/client-organisation/internal/portfolio/group/data"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/api"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/data"
+	"github.com/jbkolaka/fineract-go/client-organisation/pkg/portfolio/group/data"
 )
 
 // TransferWritePlatformService defines write operations for client/group transfers.

@@ -6,9 +6,9 @@ import (
 
 	accountnumberformatdata "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/accountnumberformat/data"
 	accountnumberformatdomain "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/accountnumberformat/domain"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/api"
-	coredata "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/data"
-	coreexception "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/exception"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/api"
+	coredata "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/data"
+	coreexception "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/exception"
 )
 
 // AccountNumberFormatWritePlatformServiceJpaRepositoryImpl implements

@@ -4,8 +4,8 @@ import (
 	"time"
 
 	configurationdomain "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/configuration/domain"
-	coreexception "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/exception"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/service"
+	coreexception "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/exception"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/service"
 )
 
 // BackdatedTransactionValidationService enforces the

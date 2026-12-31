@@ -6,16 +6,16 @@ import (
 	"log"
 	"time"
 
-	"github.com/jbkolaka/fineract-go/loan/internal/cob/loan"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/service"
-	"github.com/jbkolaka/fineract-go/notifications-events/internal/infrastructure/event/business/domain/loan"
-	"github.com/jbkolaka/fineract-go/notifications-events/internal/infrastructure/event/business/service"
+	"github.com/jbkolaka/fineract-go/loan/pkg/cob/loan"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/service"
+	"github.com/jbkolaka/fineract-go/notifications-events/pkg/infrastructure/event/business/domain/loan"
+	"github.com/jbkolaka/fineract-go/notifications-events/pkg/infrastructure/event/business/service"
 	"github.com/jbkolaka/fineract-go/account-transfer/internal/investor/data"
 	"github.com/jbkolaka/fineract-go/account-transfer/internal/investor/domain"
 	"github.com/jbkolaka/fineract-go/account-transfer/internal/investor/service"
-	"github.com/jbkolaka/fineract-go/loan/internal/portfolio/loanaccount/domain"
-	"github.com/jbkolaka/fineract-go/loan/internal/portfolio/loanaccount/service"
-	"github.com/jbkolaka/fineract-go/loan/internal/portfolio/loanproduct/domain"
+	"github.com/jbkolaka/fineract-go/loan/pkg/portfolio/loanaccount/domain"
+	"github.com/jbkolaka/fineract-go/loan/pkg/portfolio/loanaccount/service"
+	"github.com/jbkolaka/fineract-go/loan/pkg/portfolio/loanproduct/domain"
 	"github.com/shopspring/decimal"
 )
 

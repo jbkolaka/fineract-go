@@ -1,6 +1,6 @@
 package logging
 
-import "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/service"
+import "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/service"
 
 // TenantIdentifierLoggingConverter is a logging converter that resolves the
 // current tenant identifier.

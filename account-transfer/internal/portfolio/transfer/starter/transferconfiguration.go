@@ -1,10 +1,10 @@
 package starter
 
 import (
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/service"
-	"github.com/jbkolaka/fineract-go/identity-access/internal/infrastructure/security/service"
-	"github.com/jbkolaka/fineract-go/loan/internal/portfolio/loanaccount/service"
-	"github.com/jbkolaka/fineract-go/savings-shares/internal/portfolio/savings/service"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/service"
+	"github.com/jbkolaka/fineract-go/identity-access/pkg/infrastructure/security/service"
+	"github.com/jbkolaka/fineract-go/loan/pkg/portfolio/loanaccount/service"
+	"github.com/jbkolaka/fineract-go/savings-shares/pkg/portfolio/savings/service"
 	"github.com/jbkolaka/fineract-go/account-transfer/internal/portfolio/transfer/service"
 )
 

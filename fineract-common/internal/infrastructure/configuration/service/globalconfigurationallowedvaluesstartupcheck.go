@@ -4,8 +4,8 @@ import (
 	"log"
 
 	configurationdomain "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/configuration/domain"
-	coredomain "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/domain"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/service"
+	coredomain "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/domain"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/service"
 	tenantservice "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/service/tenant"
 )
 

@@ -4,16 +4,15 @@ import (
 	"log"
 	"strings"
 
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/api"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/data"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/serialization"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/api"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/data"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/serialization"
 	investordata "github.com/jbkolaka/fineract-go/account-transfer/internal/investor/data"
 	"github.com/jbkolaka/fineract-go/account-transfer/internal/investor/data/attribute"
 	investordomain "github.com/jbkolaka/fineract-go/account-transfer/internal/investor/domain"
 	investorexception "github.com/jbkolaka/fineract-go/account-transfer/internal/investor/exception"
 	"github.com/jbkolaka/fineract-go/account-transfer/internal/investor/serialization"
-	"github.com/jbkolaka/fineract-go/account-transfer/internal/investor/service"
-	loandomain "github.com/jbkolaka/fineract-go/loan/internal/portfolio/loanaccount/domain"
+	loandomain "github.com/jbkolaka/fineract-go/loan/pkg/portfolio/loanaccount/domain"
 )
 
 // ExternalAssetOwnerLoanAttributesWriteServiceImpl implements

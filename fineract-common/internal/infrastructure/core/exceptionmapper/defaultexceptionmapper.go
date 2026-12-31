@@ -4,7 +4,7 @@ import (
 	"log"
 	"net/http"
 
-	coreexception "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/exception"
+	coreexception "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/exception"
 )
 
 // DefaultExceptionMapper maps RuntimeException to a 500 response.

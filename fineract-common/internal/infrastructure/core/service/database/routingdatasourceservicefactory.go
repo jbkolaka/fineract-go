@@ -1,6 +1,6 @@
 package database
 
-import "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/service"
+import "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/service"
 
 // RoutingDataSourceServiceFactory determines the data source service based on
 // the ThreadLocal context for this request.

@@ -1,8 +1,8 @@
 package service
 
 import (
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/domain"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/service"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/domain"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/service"
 	investordata "github.com/jbkolaka/fineract-go/account-transfer/internal/investor/data"
 )
 

@@ -4,7 +4,7 @@ import (
 	commandsservice "github.com/jbkolaka/fineract-go/fineract-common/internal/commands/service"
 	codedata "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/codes/data"
 	codeservice "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/codes/service"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/data"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/data"
 )
 
 // CodesApiResource exposes the REST endpoints for codes.

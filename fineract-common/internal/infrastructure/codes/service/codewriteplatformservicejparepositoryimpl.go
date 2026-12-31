@@ -8,9 +8,9 @@ import (
 	codedomain "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/codes/domain"
 	codeexception "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/codes/exception"
 	codeserialization "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/codes/serialization"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/api"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/data"
-	coreexception "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/exception"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/api"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/data"
+	coreexception "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/exception"
 	securityservice "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/security/service"
 )
 

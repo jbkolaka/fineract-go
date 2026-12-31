@@ -8,7 +8,7 @@ import (
 
 	configurationdata "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/configuration/data"
 	configurationdomain "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/configuration/domain"
-	coreapi "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/api"
+	coreapi "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/api"
 	"github.com/jbkolaka/fineract-go/fineract-common/query"
 	"github.com/jbkolaka/fineract-go/fineract-common/query/loan"
 	"github.com/jbkolaka/fineract-go/fineract-common/query/savings"

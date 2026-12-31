@@ -2,7 +2,7 @@ package cache
 
 import (
 	cachedomain "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/cache/domain"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/data"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/data"
 )
 
 // CacheTypeEnumOptionData returns an EnumOptionData for the cache type id.

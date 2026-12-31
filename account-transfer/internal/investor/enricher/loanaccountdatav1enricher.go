@@ -3,8 +3,8 @@ package enricher
 import (
 	"reflect"
 
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/service"
-	"github.com/jbkolaka/fineract-go/notifications-events/internal/infrastructure/event/external/service/serialization/mapper/support"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/service"
+	"github.com/jbkolaka/fineract-go/notifications-events/pkg/infrastructure/event/external/service/serialization/mapper/support"
 	"github.com/jbkolaka/fineract-go/account-transfer/internal/investor/domain"
 )
 

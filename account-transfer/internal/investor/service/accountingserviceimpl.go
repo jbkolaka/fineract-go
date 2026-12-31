@@ -4,10 +4,10 @@ import (
 	journalentryservice "github.com/jbkolaka/fineract-go/account-transfer/internal/investor/accounting/journalentry/service"
 	"time"
 
-	journalentrydomain "github.com/jbkolaka/fineract-go/accounting/internal/accounting/journalentry/domain"
+	journalentrydomain "github.com/jbkolaka/fineract-go/accounting/pkg/accounting/journalentry/domain"
 	investordomain "github.com/jbkolaka/fineract-go/account-transfer/internal/investor/domain"
 	"github.com/jbkolaka/fineract-go/account-transfer/internal/portfolio"
-	loandomain "github.com/jbkolaka/fineract-go/loan/internal/portfolio/loanaccount/domain"
+	loandomain "github.com/jbkolaka/fineract-go/loan/pkg/portfolio/loanaccount/domain"
 	"github.com/shopspring/decimal"
 )
 

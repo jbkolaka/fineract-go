@@ -6,7 +6,7 @@ import (
 	"net/http"
 
 	commexception "github.com/jbkolaka/fineract-go/fineract-common/internal/commands/exception"
-	coreexception "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/exception"
+	coreexception "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/exception"
 )
 
 // RollbackTransactionNotApprovedExceptionMapper maps

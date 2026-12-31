@@ -4,7 +4,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/jpa"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/jpa"
 )
 
 // PageableFunction resolves a Pageable from the request query parameters.

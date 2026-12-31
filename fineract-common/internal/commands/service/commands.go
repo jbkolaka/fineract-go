@@ -1,7 +1,7 @@
 package service
 
 import (
-	coredata "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/data"
+	coredata "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/data"
 )
 
 // Attributes stored in the request context for idempotent command processing.

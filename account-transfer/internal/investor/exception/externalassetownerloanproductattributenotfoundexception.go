@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"strconv"
 
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/exception"
+	exception "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/exception"
 )
 
 // ExternalAssetOwnerLoanProductAttributeNotFoundException is thrown when a

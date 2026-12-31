@@ -1,8 +1,8 @@
 package domain
 
 import (
-	"github.com/jbkolaka/fineract-go/notifications-events/internal/infrastructure/event/business/domain"
-	"github.com/jbkolaka/fineract-go/loan/internal/portfolio/loanaccount/domain"
+	"github.com/jbkolaka/fineract-go/notifications-events/pkg/infrastructure/event/business/domain"
+	"github.com/jbkolaka/fineract-go/loan/pkg/portfolio/loanaccount/domain"
 )
 
 // InvestorBusinessEvent is the abstract base for investor business events.

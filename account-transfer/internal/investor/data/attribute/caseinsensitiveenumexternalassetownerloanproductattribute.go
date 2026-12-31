@@ -4,17 +4,6 @@ import (
 	"strings"
 )
 
-// ExternalAssetOwnerLoanProductAttribute is the base contract for external asset
-// owner loan product attributes.
-type ExternalAssetOwnerLoanProductAttribute interface {
-	AttributeKey() string
-	AttributeValue() string
-	AttributeValues() []string
-	Validate(attributeValue string) bool
-	IsMultiValue() bool
-	Normalize(attributeValue string) string
-}
-
 // CaseInsensitiveEnumExternalAssetOwnerLoanProductAttribute is implemented by
 // enum-like attribute values that are matched case-insensitively against their
 // constant name (e.g. DEFERRED, IMMEDIATE).

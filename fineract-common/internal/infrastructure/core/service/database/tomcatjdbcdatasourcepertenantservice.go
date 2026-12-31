@@ -4,7 +4,7 @@ import (
 	"log"
 	"sync"
 
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/service"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/service"
 )
 
 // TomcatJdbcDataSourcePerTenantService returns a new or existing connection pool

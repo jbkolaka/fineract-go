@@ -1,8 +1,8 @@
 package data
 
 import (
-	accountingdata "github.com/jbkolaka/fineract-go/accounting/internal/accounting/journalentry/data"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/service"
+	accountingdata "github.com/jbkolaka/fineract-go/accounting/pkg/accounting/journalentry/data"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/service"
 )
 
 // ExternalOwnerTransferJournalEntryData holds an external asset owner transfer

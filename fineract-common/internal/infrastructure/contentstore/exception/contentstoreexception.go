@@ -1,7 +1,7 @@
 package exception
 
 import (
-	coreexception "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/exception"
+	coreexception "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/exception"
 )
 
 // ContentStoreException is thrown when a content store operation fails.

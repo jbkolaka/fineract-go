@@ -6,7 +6,6 @@ import (
 	investordata "github.com/jbkolaka/fineract-go/account-transfer/internal/investor/data"
 	"github.com/jbkolaka/fineract-go/account-transfer/internal/investor/data/attribute"
 	investordomain "github.com/jbkolaka/fineract-go/account-transfer/internal/investor/domain"
-	"github.com/jbkolaka/fineract-go/account-transfer/internal/investor/service"
 )
 
 // DelayedSettlementAttributeServiceImpl implements DelayedSettlementAttributeService.

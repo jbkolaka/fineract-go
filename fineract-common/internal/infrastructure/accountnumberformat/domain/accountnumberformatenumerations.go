@@ -1,6 +1,6 @@
 package domain
 
-import "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/data"
+import "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/data"
 
 // AccountNumberPrefixType represents the prefix type for an account number format.
 type AccountNumberPrefixType struct {

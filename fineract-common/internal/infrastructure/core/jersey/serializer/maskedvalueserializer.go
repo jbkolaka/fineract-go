@@ -3,7 +3,7 @@ package serializer
 import (
 	"strings"
 
-	coreservice "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/service"
+	coreservice "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/service"
 )
 
 // MaskedValueSerializer masks a String value when serialized to JSON.

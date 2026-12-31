@@ -5,8 +5,8 @@ import (
 	"net/http"
 
 	commexception "github.com/jbkolaka/fineract-go/fineract-common/internal/commands/exception"
-	coredata "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/data"
-	coreexception "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/exception"
+	coredata "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/data"
+	coreexception "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/exception"
 )
 
 // UnsupportedCommandExceptionMapper maps UnsupportedCommandException to a 400

@@ -1,9 +1,9 @@
 package service
 
 import (
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/api"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/data"
-	coreservice "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/service"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/api"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/data"
+	coreservice "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/service"
 	configurationdomain "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/configuration/domain"
 	configurationserialization "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/configuration/serialization"
 	securityservice "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/security/service"

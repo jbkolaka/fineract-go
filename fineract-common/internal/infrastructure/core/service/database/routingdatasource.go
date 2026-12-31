@@ -4,7 +4,7 @@ import (
 	"log"
 	"strings"
 
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/service"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/service"
 )
 
 // RoutingDataSource routes to another data source depending on the tenant

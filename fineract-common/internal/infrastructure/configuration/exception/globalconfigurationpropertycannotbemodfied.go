@@ -3,7 +3,7 @@ package exception
 import (
 	"strconv"
 
-	coreexception "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/exception"
+	coreexception "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/exception"
 )
 
 // GlobalConfigurationPropertyCannotBeModfied is thrown when someone attempts to

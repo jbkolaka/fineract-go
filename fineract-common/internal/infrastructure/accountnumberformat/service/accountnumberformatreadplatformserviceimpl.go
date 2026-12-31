@@ -4,7 +4,7 @@ import (
 	accountnumberformatdata "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/accountnumberformat/data"
 	accountnumberformatdomain "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/accountnumberformat/domain"
 	accountnumberformatexception "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/accountnumberformat/exception"
-	coredata "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/data"
+	coredata "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/data"
 	q "github.com/jbkolaka/fineract-go/fineract-common/query"
 )
 

@@ -6,8 +6,8 @@ import (
 	"strings"
 	"time"
 
-	coredomain "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/domain"
-	coreservice "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/service"
+	coredomain "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/domain"
+	coreservice "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/service"
 )
 
 // Jackson3WebFormatModule teaches the JSON codec to read and write exactly what

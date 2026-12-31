@@ -1,7 +1,7 @@
 package domain
 
 import (
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/domain"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/domain"
 )
 
 // ExternalAssetOwnerTransferLoanMapping maps a loan to a transfer.

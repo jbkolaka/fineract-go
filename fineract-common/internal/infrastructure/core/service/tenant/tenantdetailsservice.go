@@ -1,7 +1,7 @@
 package tenant
 
 import (
-	coredomain "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/domain"
+	coredomain "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/domain"
 )
 
 // TenantDetailsService is the contract for loading tenant details.

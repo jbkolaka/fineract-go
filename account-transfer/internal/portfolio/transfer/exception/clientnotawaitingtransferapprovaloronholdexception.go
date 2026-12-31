@@ -3,7 +3,7 @@ package exception
 import (
 	"fmt"
 
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/exception"
+	exception "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/exception"
 )
 
 // ClientNotAwaitingTransferApprovalOrOnHoldException is raised when a client

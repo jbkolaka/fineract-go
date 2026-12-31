@@ -7,8 +7,8 @@ import (
 	"strconv"
 	"strings"
 
-	coreexception "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/exception"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/service"
+	coreexception "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/exception"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/service"
 )
 
 // ---------- Core helpers ----------

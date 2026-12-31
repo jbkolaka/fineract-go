@@ -3,7 +3,7 @@ package service
 import (
 	"log"
 
-	service "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/service"
+	service "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/service"
 	tenantservice "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/service/tenant"
 )
 

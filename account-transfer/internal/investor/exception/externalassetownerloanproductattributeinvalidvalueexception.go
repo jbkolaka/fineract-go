@@ -1,6 +1,6 @@
 package exception
 
-import "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/exception"
+import exception "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/exception"
 
 // ExternalAssetOwnerLoanProductAttributeInvalidValueException is thrown when
 // an attribute value is invalid for the given attribute key.

@@ -1,6 +1,6 @@
 package annotation
 
-import "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/data"
+import "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/data"
 
 // ApiFacingEnum is implemented by enums that can be returned via the API.
 type ApiFacingEnum interface {

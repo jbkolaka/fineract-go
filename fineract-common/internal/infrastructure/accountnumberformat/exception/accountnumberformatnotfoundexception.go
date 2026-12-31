@@ -3,7 +3,7 @@ package accountnumberformatexception
 import (
 	"strconv"
 
-	coreexception "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/exception"
+	coreexception "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/exception"
 )
 
 // AccountNumberFormatNotFoundException is thrown when an account number format

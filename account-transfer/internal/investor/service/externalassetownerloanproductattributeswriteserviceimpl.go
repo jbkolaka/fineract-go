@@ -3,15 +3,15 @@ package service
 import (
 	"strconv"
 
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/api"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/data"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/serialization"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/api"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/data"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/serialization"
 	investordata "github.com/jbkolaka/fineract-go/account-transfer/internal/investor/data"
 	investordomain "github.com/jbkolaka/fineract-go/account-transfer/internal/investor/domain"
 	investorexception "github.com/jbkolaka/fineract-go/account-transfer/internal/investor/exception"
 	investorserialization "github.com/jbkolaka/fineract-go/account-transfer/internal/investor/serialization"
-	loanproductdomain "github.com/jbkolaka/fineract-go/loan/internal/portfolio/loanproduct/domain"
-	loanproductexception "github.com/jbkolaka/fineract-go/loan/internal/portfolio/loanproduct/exception"
+	loanproductdomain "github.com/jbkolaka/fineract-go/loan/pkg/portfolio/loanproduct/domain"
+	loanproductexception "github.com/jbkolaka/fineract-go/loan/pkg/portfolio/loanproduct/exception"
 )
 
 // ExternalAssetOwnerLoanProductAttributesWriteServiceImpl implements

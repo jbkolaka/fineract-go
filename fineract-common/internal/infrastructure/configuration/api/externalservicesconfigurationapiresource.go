@@ -4,7 +4,7 @@ import (
 	commandsservice "github.com/jbkolaka/fineract-go/fineract-common/internal/commands/service"
 	configurationdata "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/configuration/data"
 	configurationservice "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/configuration/service"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/data"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/data"
 )
 
 // ExternalServicesConfigurationApiResource exposes the REST endpoints for

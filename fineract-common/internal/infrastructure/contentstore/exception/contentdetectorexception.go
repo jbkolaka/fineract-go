@@ -1,7 +1,7 @@
 package exception
 
 import (
-	coreexception "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/exception"
+	coreexception "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/exception"
 )
 
 // ContentDetectorException is thrown when content detection fails.

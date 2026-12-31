@@ -3,8 +3,9 @@ package exception
 import (
 	"fmt"
 
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/domain"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/exception"
+	investordata "github.com/jbkolaka/fineract-go/account-transfer/internal/investor/data"
+	domain "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/domain"
+	exception "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/exception"
 )
 
 // ExternalAssetOwnerTransferNotFoundException is thrown when an external asset

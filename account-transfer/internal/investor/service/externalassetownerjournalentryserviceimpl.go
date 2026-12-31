@@ -4,10 +4,10 @@ import (
 	"errors"
 	"log"
 
-	journalentrydomain "github.com/jbkolaka/fineract-go/accounting/internal/accounting/journalentry/domain"
-	"github.com/jbkolaka/fineract-go/notifications-events/internal/infrastructure/event/business/domain/journalentry"
+	journalentrydomain "github.com/jbkolaka/fineract-go/accounting/pkg/accounting/journalentry/domain"
+	"github.com/jbkolaka/fineract-go/notifications-events/pkg/infrastructure/event/business/domain/journalentry"
 	investordomain "github.com/jbkolaka/fineract-go/account-transfer/internal/investor/domain"
-	loandomain "github.com/jbkolaka/fineract-go/loan/internal/portfolio/loanaccount/domain"
+	loandomain "github.com/jbkolaka/fineract-go/loan/pkg/portfolio/loanaccount/domain"
 )
 
 // ExternalAssetOwnerJournalEntryServiceImpl implements

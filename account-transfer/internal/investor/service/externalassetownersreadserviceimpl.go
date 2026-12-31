@@ -3,10 +3,10 @@ package service
 import (
 	"errors"
 
-	"github.com/jbkolaka/fineract-go/accounting/internal/accounting/journalentry"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/domain"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/jpa"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/service"
+	"github.com/jbkolaka/fineract-go/accounting/pkg/accounting/journalentry"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/domain"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/jpa"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/service"
 	investordata "github.com/jbkolaka/fineract-go/account-transfer/internal/investor/data"
 	investordomain "github.com/jbkolaka/fineract-go/account-transfer/internal/investor/domain"
 	investorexception "github.com/jbkolaka/fineract-go/account-transfer/internal/investor/exception"

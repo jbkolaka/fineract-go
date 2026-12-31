@@ -1,9 +1,9 @@
 package service
 
 import (
-	journalentrydomain "github.com/jbkolaka/fineract-go/accounting/internal/accounting/journalentry/domain"
+	journalentrydomain "github.com/jbkolaka/fineract-go/accounting/pkg/accounting/journalentry/domain"
 	investordomain "github.com/jbkolaka/fineract-go/account-transfer/internal/investor/domain"
-	loandomain "github.com/jbkolaka/fineract-go/loan/internal/portfolio/loanaccount/domain"
+	loandomain "github.com/jbkolaka/fineract-go/loan/pkg/portfolio/loanaccount/domain"
 )
 
 // AccountingService handles accounting for external asset owner transfers.

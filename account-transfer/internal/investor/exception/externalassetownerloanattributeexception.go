@@ -3,7 +3,7 @@ package exception
 import (
 	"strconv"
 
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/exception"
+	exception "github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/exception"
 )
 
 // ExternalAssetOwnerLoanAttributeException is thrown when a loan-level external

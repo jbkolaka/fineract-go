@@ -4,12 +4,12 @@ import (
 	"errors"
 	"time"
 
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/service"
-	"github.com/jbkolaka/fineract-go/notifications-events/internal/infrastructure/event/business/service"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/service"
+	"github.com/jbkolaka/fineract-go/notifications-events/pkg/infrastructure/event/business/service"
 	investordata "github.com/jbkolaka/fineract-go/account-transfer/internal/investor/data"
 	investordomain "github.com/jbkolaka/fineract-go/account-transfer/internal/investor/domain"
-	loandomain "github.com/jbkolaka/fineract-go/loan/internal/portfolio/loanaccount/domain"
-	loanservice "github.com/jbkolaka/fineract-go/loan/internal/portfolio/loanaccount/service"
+	loandomain "github.com/jbkolaka/fineract-go/loan/pkg/portfolio/loanaccount/domain"
+	loanservice "github.com/jbkolaka/fineract-go/loan/pkg/portfolio/loanaccount/service"
 	"github.com/shopspring/decimal"
 )
 

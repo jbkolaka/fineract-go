@@ -3,10 +3,10 @@ package data
 import (
 	"strings"
 
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/data"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/exception"
-	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/serialization"
-	"github.com/jbkolaka/fineract-go/client-organisation/internal/portfolio/client/api"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/data"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/exception"
+	"github.com/jbkolaka/fineract-go/fineract-common/pkg/infrastructure/core/serialization"
+	"github.com/jbkolaka/fineract-go/client-organisation/pkg/portfolio/client/api"
 	"github.com/jbkolaka/fineract-go/account-transfer/internal/portfolio/transfer/api"
 )
 

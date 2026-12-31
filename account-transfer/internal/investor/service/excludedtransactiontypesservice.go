@@ -1,7 +1,7 @@
 package service
 
 import (
-	loandomain "github.com/jbkolaka/fineract-go/loan/internal/portfolio/loanaccount/domain"
+	loandomain "github.com/jbkolaka/fineract-go/loan/pkg/portfolio/loanaccount/domain"
 )
 
 // ExcludedTransactionTypesService tells whether a loan transaction type must be

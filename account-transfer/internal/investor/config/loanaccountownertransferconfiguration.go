@@ -1,5 +1,9 @@
 package config
 
+import (
+	investorservice "github.com/jbkolaka/fineract-go/account-transfer/internal/investor/service"
+)
+
 // LoanAccountOwnerTransferConfiguration wires the loan transferability service.
 //
 // In Java this is a Spring @Configuration class; in Go it is a plain provider
