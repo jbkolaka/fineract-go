@@ -39,14 +39,14 @@ func (s *MoneyHelperStartupInitializationService) AfterPropertiesSet() error {
 	}
 
 	for _, tenant := range tenants {
-		tenantIdentifier := tenant.TenantIdentifier()
+		tenantIdentifier := tenant.TenantIdentifier
 		// Check if already initialized (in case of restart scenarios)
 		if s.moneyHelperInitializationService.IsTenantInitialized(tenantIdentifier) {
 			log.Printf("debug: MoneyHelper already initialized for tenant: %s", tenantIdentifier)
 			continue
 		}
 		// Initialize MoneyHelper for this tenant
-		if err := s.moneyHelperInitializationService.InitializeTenantRoundingMode(&service.Tenant{Identifier: tenant.TenantIdentifier()}); err != nil {
+		if err := s.moneyHelperInitializationService.InitializeTenantRoundingMode(&service.Tenant{Identifier: tenant.TenantIdentifier}); err != nil {
 			return err
 		}
 	}

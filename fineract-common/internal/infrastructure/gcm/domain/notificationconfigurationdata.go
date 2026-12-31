@@ -1,14 +1,19 @@
 package domain
 
-// NotificationConfigurationData holds the notification configuration.
 type NotificationConfigurationData struct {
-	ServerKey   *string
-	GcmEndPoint *string
-	FcmEndPoint *string
+	ID          *int64  `json:"id,omitempty"`
+	ServerKey   *string `json:"serverKey,omitempty"`
+	GCMEndPoint *string `json:"gcmEndPoint,omitempty"`
+	FCMEndPoint *string `json:"fcmEndPoint,omitempty"`
 }
 
 func NewNotificationConfigurationData() *NotificationConfigurationData {
 	return &NotificationConfigurationData{}
+}
+
+func (d *NotificationConfigurationData) SetID(id *int64) *NotificationConfigurationData {
+	d.ID = id
+	return d
 }
 
 func (d *NotificationConfigurationData) SetServerKey(serverKey *string) *NotificationConfigurationData {
@@ -16,12 +21,12 @@ func (d *NotificationConfigurationData) SetServerKey(serverKey *string) *Notific
 	return d
 }
 
-func (d *NotificationConfigurationData) SetGcmEndPoint(gcmEndPoint *string) *NotificationConfigurationData {
-	d.GcmEndPoint = gcmEndPoint
+func (d *NotificationConfigurationData) SetGCMEndPoint(gcmEndPoint *string) *NotificationConfigurationData {
+	d.GCMEndPoint = gcmEndPoint
 	return d
 }
 
-func (d *NotificationConfigurationData) SetFcmEndPoint(fcmEndPoint *string) *NotificationConfigurationData {
-	d.FcmEndPoint = fcmEndPoint
+func (d *NotificationConfigurationData) SetFCMEndPoint(fcmEndPoint *string) *NotificationConfigurationData {
+	d.FCMEndPoint = fcmEndPoint
 	return d
 }

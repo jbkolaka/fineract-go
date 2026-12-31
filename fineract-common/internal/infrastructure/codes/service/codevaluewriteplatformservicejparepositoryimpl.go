@@ -75,8 +75,8 @@ func (s *CodeValueWritePlatformServiceJpaRepositoryImpl) CreateCodeValue(command
 
 	return data.NewCommandProcessingResultBuilder().
 		WithCommandID(command.CommandID()).
-		WithEntityID(code.ID).
-		WithSubEntityID(codeValue.ID).
+		WithEntityID(&code.ID).
+		WithSubEntityID(&codeValue.ID).
 		Build(), nil
 }
 
@@ -177,7 +177,7 @@ func (s *CodeValueWritePlatformServiceJpaRepositoryImpl) UpdateCodeValue(codeVal
 
 	return data.NewCommandProcessingResultBuilder().
 		WithCommandID(command.CommandID()).
-		WithEntityID(codeValueID).
+		WithEntityID(&codeValueID).
 		With(changes).
 		Build(), nil
 }
@@ -208,8 +208,8 @@ func (s *CodeValueWritePlatformServiceJpaRepositoryImpl) DeleteCodeValue(codeID,
 	}
 
 	return data.NewCommandProcessingResultBuilder().
-		WithEntityID(codeID).
-		WithSubEntityID(codeValueID).
+		WithEntityID(&codeID).
+		WithSubEntityID(&codeValueID).
 		Build(), nil
 }
 

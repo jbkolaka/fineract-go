@@ -27,11 +27,18 @@ type URIInfo struct {
 	params map[string]string
 }
 
-func (u *URIInfo) QueryParameters() map[string]string {
+func (u *URIInfo) QueryParameters() api.QueryParams {
 	if u == nil {
 		return nil
 	}
-	return u.params
+	return queryParamMap(u.params)
+}
+
+type queryParamMap map[string]string
+
+func (m queryParamMap) First(name string) (string, bool) {
+	v, ok := m[name]
+	return v, ok
 }
 
 // AuthenticatedUser is the minimal authenticated-user contract used by the resource.

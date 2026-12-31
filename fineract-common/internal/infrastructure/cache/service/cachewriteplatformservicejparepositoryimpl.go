@@ -29,10 +29,7 @@ var _ CacheWritePlatformService = (*CacheWritePlatformServiceJpaRepositoryImpl)(
 // is managed by the caller (e.g. a middleware or the service layer), so it is
 // not represented here.
 func (s *CacheWritePlatformServiceJpaRepositoryImpl) SwitchToCache(toCacheType cachedomain.CacheType) (map[string]interface{}, error) {
-	ehCacheEnabled, err := s.configurationDomainService.IsEhcacheEnabled()
-	if err != nil {
-		return nil, err
-	}
+	ehCacheEnabled := s.configurationDomainService.IsEhcacheEnabled()
 
 	changes, err := s.cacheService.SwitchToCache(ehCacheEnabled, toCacheType)
 	if err != nil {

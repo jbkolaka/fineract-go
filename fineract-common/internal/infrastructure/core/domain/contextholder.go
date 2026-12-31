@@ -1,2 +1,6 @@
-// Source: fineract-core/src/main/java/org/apache/fineract/infrastructure/core/domain/ContextHolder.java
-package domain
+package coredomain
+
+// ContextHolder is implemented by types that carry a FineractContext.
+type ContextHolder interface {
+	GetContext() *FineractContext
+}

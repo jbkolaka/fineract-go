@@ -35,12 +35,12 @@ func (s *MoneyHelperInitializationService) InitializeTenantRoundingMode(tenant *
 		panic("Tenant cannot be null")
 	}
 
-	tenantIdentifier := tenant.TenantIdentifier()
+	tenantIdentifier := tenant.TenantIdentifier
 
 	originalTenant := service.GetTenant()
 	defer service.SetTenant(originalTenant)
 
-	service.SetTenant(&service.Tenant{Identifier: tenant.TenantIdentifier()})
+	service.SetTenant(&service.Tenant{Identifier: tenant.TenantIdentifier})
 
 	roundingModeValue, err := s.getRoundingModeFromConfiguration()
 	if err != nil {
@@ -58,7 +58,7 @@ func (s *MoneyHelperInitializationService) IsTenantInitialized(tenantIdentifier 
 }
 
 func (s *MoneyHelperInitializationService) IsTenantInitializedForTenant(tenant *service.Tenant) bool {
-	return s.IsTenantInitialized(tenant.TenantIdentifier())
+	return s.IsTenantInitialized(tenant.TenantIdentifier)
 }
 
 func (s *MoneyHelperInitializationService) getRoundingModeFromConfiguration() (int, error) {

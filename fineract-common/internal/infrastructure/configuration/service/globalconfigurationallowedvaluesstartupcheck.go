@@ -49,11 +49,11 @@ func (c *GlobalConfigurationAllowedValuesStartupCheck) checkTenant(tenant *cored
 	}()
 	defer func() {
 		if r := recover(); r != nil {
-			log.Printf("warn: Could not check the restricted global configurations of tenant %s: %v", tenant.TenantIdentifier(), r)
+			log.Printf("warn: Could not check the restricted global configurations of tenant %s: %v", tenant.TenantIdentifier, r)
 		}
 	}()
 
-	service.SetTenant(&service.Tenant{Identifier: tenant.TenantIdentifier()})
+	service.SetTenant(&service.Tenant{Identifier: tenant.TenantIdentifier})
 	for _, allowedValues := range configurationdomain.AllAllowedValues() {
 		property, err := c.globalConfigurationRepository.FindOneByName(allowedValues.ConfigName())
 		if err != nil || property == nil || allowedValues.IsAllowed(property.StringValue) {
@@ -61,11 +61,11 @@ func (c *GlobalConfigurationAllowedValuesStartupCheck) checkTenant(tenant *cored
 		}
 		if allowedValues.HasDefault() {
 			log.Printf("warn: Global configuration %s of tenant %s holds '%s', which is not one of %v; '%s' is used instead",
-				allowedValues.ConfigName(), tenant.TenantIdentifier(), derefString(property.StringValue),
+				allowedValues.ConfigName(), tenant.TenantIdentifier, derefString(property.StringValue),
 				allowedValues.Values(), allowedValues.DefaultValue())
 		} else {
 			log.Printf("error: Global configuration %s of tenant %s holds '%s', which is not one of %v; operations that read it fail until it is corrected",
-				allowedValues.ConfigName(), tenant.TenantIdentifier(), derefString(property.StringValue), allowedValues.Values())
+				allowedValues.ConfigName(), tenant.TenantIdentifier, derefString(property.StringValue), allowedValues.Values())
 		}
 	}
 }

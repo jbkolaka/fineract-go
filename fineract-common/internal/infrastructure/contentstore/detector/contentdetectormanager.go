@@ -1,2 +1,6 @@
-// Source: fineract-document/src/main/java/org/apache/fineract/infrastructure/contentstore/detector/ContentDetectorManager.java
 package detector
+
+// ContentDetectorManager detects content metadata.
+type ContentDetectorManager interface {
+	Detect(ctx *ContentDetectorContext) (*ContentDetectorContext, error)
+}

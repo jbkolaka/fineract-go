@@ -65,7 +65,7 @@ func (s *GlobalConfigurationWritePlatformServiceJpaRepositoryImpl) Update(config
 
 	return data.NewCommandProcessingResultBuilder().
 		WithCommandID(command.CommandID()).
-		WithEntityID(configID).
+		WithEntityID(&configID).
 		With(changes).
 		Build(), nil
 }

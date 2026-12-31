@@ -9,6 +9,7 @@ import (
 	"net/http"
 
 	"github.com/jbkolaka/fineract-go/fineract-common/core"
+	bdapi "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/businessdate/data/api"
 	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/businessdate/handler"
 	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/businessdate/mapper"
 	"github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/businessdate/service"
@@ -65,7 +66,7 @@ func (a *BusinessDateAPIResource) updateBusinessDate(w http.ResponseWriter, r *h
 	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
 	decoder := json.NewDecoder(r.Body)
 	decoder.DisallowUnknownFields()
-	var request BusinessDateUpdateRequest
+	var request bdapi.BusinessDateUpdateRequest
 	if err := decoder.Decode(&request); err != nil {
 		writeBusinessDateError(w, &core.InvalidJsonException{})
 		return

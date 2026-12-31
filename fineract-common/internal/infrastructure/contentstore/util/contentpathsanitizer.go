@@ -1,2 +1,6 @@
-// Source: fineract-document/src/main/java/org/apache/fineract/infrastructure/contentstore/util/ContentPathSanitizer.java
 package util
+
+// ContentPathSanitizer sanitizes a content path.
+type ContentPathSanitizer interface {
+	Sanitize(path string) string
+}

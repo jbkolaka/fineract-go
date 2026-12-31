@@ -1,2 +1,12 @@
-// Source: fineract-core/src/main/java/org/apache/fineract/infrastructure/core/exception/PlatformServiceUnavailableException.java
-package exception
+package coreexception
+
+// PlatformServiceUnavailableException is thrown when a service is unavailable.
+type PlatformServiceUnavailableException struct {
+	*AbstractPlatformServiceUnavailableException
+}
+
+func NewPlatformServiceUnavailableException(globalisationMessageCode, defaultUserMessage string, defaultUserMessageArgs ...interface{}) *PlatformServiceUnavailableException {
+	return &PlatformServiceUnavailableException{
+		AbstractPlatformServiceUnavailableException: NewAbstractPlatformServiceUnavailableException(globalisationMessageCode, defaultUserMessage, defaultUserMessageArgs...),
+	}
+}

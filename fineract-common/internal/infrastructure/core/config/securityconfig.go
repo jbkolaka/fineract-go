@@ -1,2 +1,5 @@
-// Source: fineract-provider/src/main/java/org/apache/fineract/infrastructure/core/config/SecurityConfig.java
 package config
+
+// SecurityConfig placeholder: the OkHttp client configuration lives in
+// okhttp3config.go. Authentication/authorization wiring is provided by the
+// application setup code.

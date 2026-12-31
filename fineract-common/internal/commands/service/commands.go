@@ -4,6 +4,38 @@ import (
 	coredata "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/data"
 )
 
+// Attributes stored in the request context for idempotent command processing.
+const (
+	IDEMPOTENCYKeyAttribute = "idempotencyKey"
+	IDEMPOTENCYKeyStoreFlag  = "idempotencyKeyStoreFlag"
+	CommandSourceID          = "commandSourceId"
+)
+
+// CommandSourceService persists the result of a processed command.
+type CommandSourceService interface {
+	SaveResult(commandID int64, response int, body *string) error
+}
+
+// CommandSource holds the outcome of a processed command.
+type CommandSource struct {
+	result         string
+	resultStatus   *int
+}
+
+func (c *CommandSource) Result() string {
+	if c == nil {
+		return ""
+	}
+	return c.result
+}
+
+func (c *CommandSource) ResultStatusCode() *int {
+	if c == nil {
+		return nil
+	}
+	return c.resultStatus
+}
+
 // PortfolioCommandSourceWritePlatformService records portfolio commands.
 type PortfolioCommandSourceWritePlatformService interface {
 	LogCommandSource(commandRequest *CommandWrapper) (*coredata.CommandProcessingResult, error)

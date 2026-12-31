@@ -1,19 +1,34 @@
 package serialization
 
-// ApiRequestJSONSerializationSettings is the settings for API request JSON serialization.
-type ApiRequestJSONSerializationSettings struct {
-	ResponseParameters map[string]struct{}
-	Template           bool
-	MakerCheckerable   bool
-	IncludeJSON        bool
+// APIRequestJSONSerializationSettings encapsulates the settings that affect how
+// JSON is serialized for the response to an API call.
+type APIRequestJSONSerializationSettings struct {
+	ParametersForPartialResponse map[string]struct{}
+	Template                     bool
+	MakerCheckerable             bool
+	IncludeJSON                  bool
 }
 
-// ApiRequestJSONSerializationSettingsFrom builds the settings.
-func ApiRequestJSONSerializationSettingsFrom(responseParameters map[string]struct{}, template, makerCheckerable, includeJSON bool) *ApiRequestJSONSerializationSettings {
-	return &ApiRequestJSONSerializationSettings{
-		ResponseParameters: responseParameters,
-		Template:           template,
-		MakerCheckerable:   makerCheckerable,
-		IncludeJSON:        includeJSON,
+// APIRequestJSONSerializationSettingsFrom creates the settings.
+func APIRequestJSONSerializationSettingsFrom(
+	parametersForPartialResponse map[string]struct{},
+	template, makerCheckerable, includeJSON bool,
+) *APIRequestJSONSerializationSettings {
+	// FIXME - KW - rather than always creating new objects for this could just
+	// send by common ones like, prettyprint=false, empty response parameters
+	return &APIRequestJSONSerializationSettings{
+		ParametersForPartialResponse: parametersForPartialResponse,
+		Template:                     template,
+		MakerCheckerable:             makerCheckerable,
+		IncludeJSON:                  includeJSON,
 	}
+}
+
+// IsPartialResponseRequired reports whether a partial response is required.
+func (s *APIRequestJSONSerializationSettings) IsPartialResponseRequired() bool {
+	return len(s.ParametersForPartialResponse) > 0
+}
+
+func (s *APIRequestJSONSerializationSettings) IsTemplate() bool {
+	return s.Template
 }

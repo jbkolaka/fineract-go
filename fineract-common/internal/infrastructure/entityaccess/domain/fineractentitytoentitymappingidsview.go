@@ -1,2 +1,5 @@
-// Source: fineract-provider/src/main/java/org/apache/fineract/infrastructure/entityaccess/domain/FineractEntityToEntityMappingIdsView.java
 package domain
+
+import "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/entityaccess/data"
+
+type FineractEntityToEntityMappingIdsView = data.FineractEntityToEntityMappingIdsView

@@ -34,12 +34,9 @@ func (d *CodeValueCommandFromApiJsonDeserializer) ValidateForCreate(json string)
 	}
 
 	var dataValidationErrors []*coredata.APIParameterError
-	baseDataValidator := coredata.NewDataValidatorBuilder(&dataValidationErrors).Resource("code.value")
+	baseDataValidator := coredata.NewDataValidatorBuilderWithErrors(dataValidationErrors).Resource("code.value")
 
-	element, err := d.fromAPIJSONHelper.Parse(json)
-	if err != nil {
-		return err
-	}
+	element := d.fromAPIJSONHelper.Parse(json)
 
 	name := d.fromAPIJSONHelper.ExtractStringNamed(codeconstants.CodevalueJSONinputParamsName.GetValue(), element)
 	baseDataValidator.Reset().Parameter(codeconstants.CodevalueJSONinputParamsName.GetValue()).Value(name).NotBlank().NotExceedingLengthOf(100)
@@ -74,12 +71,9 @@ func (d *CodeValueCommandFromApiJsonDeserializer) ValidateForUpdate(json string)
 	}
 
 	var dataValidationErrors []*coredata.APIParameterError
-	baseDataValidator := coredata.NewDataValidatorBuilder(&dataValidationErrors).Resource("code.value")
+	baseDataValidator := coredata.NewDataValidatorBuilderWithErrors(dataValidationErrors).Resource("code.value")
 
-	element, err := d.fromAPIJSONHelper.Parse(json)
-	if err != nil {
-		return err
-	}
+	element := d.fromAPIJSONHelper.Parse(json)
 
 	if d.fromAPIJSONHelper.ParameterExists(codeconstants.CodevalueJSONinputParamsName.GetValue(), element) {
 		name := d.fromAPIJSONHelper.ExtractStringNamed(codeconstants.CodevalueJSONinputParamsName.GetValue(), element)

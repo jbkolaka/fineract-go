@@ -11,7 +11,7 @@ func NewApiRequestParameterHelper() *ApiRequestParameterHelper {
 	return &ApiRequestParameterHelper{}
 }
 
-func (h *ApiRequestParameterHelper) ProcessWithMandatoryParameters(queryParameters QueryParams, mandatoryResponseParameters map[string]struct{}) *serialization.ApiRequestJSONSerializationSettings {
+func (h *ApiRequestParameterHelper) ProcessWithMandatoryParameters(queryParameters QueryParams, mandatoryResponseParameters map[string]struct{}) *serialization.APIRequestJSONSerializationSettings {
 	responseParameters := ExtractFieldsForResponseIfProvided(queryParameters)
 	if len(responseParameters) > 0 {
 		for k := range mandatoryResponseParameters {
@@ -22,14 +22,14 @@ func (h *ApiRequestParameterHelper) ProcessWithMandatoryParameters(queryParamete
 	makerCheckerable := MakerCheckerable(queryParameters)
 	includeJSON := IncludeJSON(queryParameters)
 
-	return serialization.ApiRequestJSONSerializationSettingsFrom(responseParameters, template, makerCheckerable, includeJSON)
+	return serialization.APIRequestJSONSerializationSettingsFrom(responseParameters, template, makerCheckerable, includeJSON)
 }
 
-func (h *ApiRequestParameterHelper) Process(queryParameters QueryParams) *serialization.ApiRequestJSONSerializationSettings {
+func (h *ApiRequestParameterHelper) Process(queryParameters QueryParams) *serialization.APIRequestJSONSerializationSettings {
 	responseParameters := ExtractFieldsForResponseIfProvided(queryParameters)
 	template := Template(queryParameters)
 	makerCheckerable := MakerCheckerable(queryParameters)
 	includeJSON := IncludeJSON(queryParameters)
 
-	return serialization.ApiRequestJSONSerializationSettingsFrom(responseParameters, template, makerCheckerable, includeJSON)
+	return serialization.APIRequestJSONSerializationSettingsFrom(responseParameters, template, makerCheckerable, includeJSON)
 }

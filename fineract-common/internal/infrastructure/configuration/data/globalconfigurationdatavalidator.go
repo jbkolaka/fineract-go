@@ -41,12 +41,9 @@ func (v *GlobalConfigurationDataValidator) ValidateForUpdate(command *api.JsonCo
 	}
 
 	var dataValidationErrors []*coredata.APIParameterError
-	baseDataValidator := coredata.NewDataValidatorBuilder(&dataValidationErrors).
+	baseDataValidator := coredata.NewDataValidatorBuilderWithErrors(dataValidationErrors).
 		Resource(configurationconstants.ConfigurationResourceName)
-	element, err := v.fromAPIJSONHelper.Parse(json)
-	if err != nil {
-		return err
-	}
+	element := v.fromAPIJSONHelper.Parse(json)
 
 	if v.fromAPIJSONHelper.ParameterExists(configurationconstants.Enabled, element) {
 		// checked as sent: extracting it first turns any text but "true" (e.g. "yes please") into false
@@ -119,7 +116,7 @@ func (v *GlobalConfigurationDataValidator) ValidateAllowedValues(command *api.Js
 	}
 
 	var dataValidationErrors []*coredata.APIParameterError
-	baseDataValidator := coredata.NewDataValidatorBuilder(&dataValidationErrors).
+	baseDataValidator := coredata.NewDataValidatorBuilderWithErrors(dataValidationErrors).
 		Resource(configurationconstants.ConfigurationResourceName)
 	for _, element := range allowedValues.Elements(stringValue) {
 		baseDataValidator.Reset().Parameter(configurationconstants.StringValue).Value(element).

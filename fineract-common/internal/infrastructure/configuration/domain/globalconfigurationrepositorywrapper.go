@@ -166,5 +166,5 @@ func (w *GlobalConfigurationRepositoryWrapper) loadAllPropertiesByName() (map[st
 }
 
 func (w *GlobalConfigurationRepositoryWrapper) allPropertiesKey() string {
-	return service.GetTenant().TenantIdentifier() + allPropertiesKeySuffix
+	return service.GetTenant().TenantIdentifier + allPropertiesKeySuffix
 }

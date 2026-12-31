@@ -74,7 +74,7 @@ func (s *ExternalServiceWritePlatformServiceJpaRepositoryImpl) UpdateExternalSer
 	}
 	return data.NewCommandProcessingResultBuilder().
 		WithCommandID(command.CommandID()).
-		WithEntityID(*externalServiceID).
+		WithEntityID(externalServiceID).
 		With(changesList).
 		Build(), nil
 }

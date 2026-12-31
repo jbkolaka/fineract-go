@@ -46,13 +46,10 @@ func (v *AccountNumberFormatDataValidator) ValidateForCreate(json string) error 
 	if err := v.fromAPIJSONHelper.CheckForUnsupportedParameters(&typeOfMap, json, accountNumberFormatCreateRequestDataParameters); err != nil {
 		return err
 	}
-	element, err := v.fromAPIJSONHelper.Parse(json)
-	if err != nil {
-		return err
-	}
+	element := v.fromAPIJSONHelper.Parse(json)
 	var dataValidationErrors []*coredata.APIParameterError
 
-	baseDataValidator := coredata.NewDataValidatorBuilder(&dataValidationErrors).
+	baseDataValidator := coredata.NewDataValidatorBuilderWithErrors(dataValidationErrors).
 		Resource(entityName)
 
 	accountType := v.fromAPIJSONHelper.ExtractIntegerSansLocaleNamed(accountTypeParamName, element)
@@ -64,7 +61,7 @@ func (v *AccountNumberFormatDataValidator) ValidateForCreate(json string) error 
 		dataValidatorForValidatingPrefixType := baseDataValidator.Reset().
 			Parameter(prefixTypeParamName).Value(prefixType).NotNull().IntegerGreaterThanZero()
 
-		if prefixType == accountnumberformatdomain.AccountNumberPrefixTypePrefixShortName.Value() {
+		if prefixType != nil && *prefixType == accountnumberformatdomain.AccountNumberPrefixTypePrefixShortName.Value() {
 			prefixCharacter := v.fromAPIJSONHelper.ExtractStringNamed(prefixCharacterParamName, element)
 
 			baseDataValidator.Reset().Parameter(prefixCharacterParamName).Value(prefixCharacter).
@@ -83,7 +80,7 @@ func (v *AccountNumberFormatDataValidator) ValidateForCreate(json string) error 
 		}
 
 		if areAccountTypeAndPrefixTypeValid {
-			entityAccountType := accountnumberformatdomain.EntityAccountTypeFromInt(accountType)
+			entityAccountType := accountnumberformatdomain.EntityAccountTypeFromInt(*accountType)
 			validAccountNumberPrefixes := v.DetermineValidAccountNumberPrefixes(entityAccountType)
 			dataValidatorForValidatingPrefixType.IsOneOfTheseValues(validAccountNumberPrefixes)
 		}
@@ -128,14 +125,11 @@ func (v *AccountNumberFormatDataValidator) ValidateForUpdate(json string, entity
 	if err := v.fromAPIJSONHelper.CheckForUnsupportedParameters(&typeOfMap, json, accountNumberFormatUpdateRequestDataParameters); err != nil {
 		return err
 	}
-	element, err := v.fromAPIJSONHelper.Parse(json)
-	if err != nil {
-		return err
-	}
+	element := v.fromAPIJSONHelper.Parse(json)
 
 	var dataValidationErrors []*coredata.APIParameterError
 
-	baseDataValidator := coredata.NewDataValidatorBuilder(&dataValidationErrors).
+	baseDataValidator := coredata.NewDataValidatorBuilderWithErrors(dataValidationErrors).
 		Resource(entityName)
 
 	atLeastOneParameterPassedForUpdate := false

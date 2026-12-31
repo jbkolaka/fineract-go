@@ -1,2 +1,13 @@
-// Source: fineract-core/src/main/java/org/apache/fineract/infrastructure/core/domain/AuditableFieldsConstants.java
-package domain
+package coredomain
+
+const (
+	CreatedBy        = "createdBy"
+	CreatedDate      = "createdDate"
+	LastModifiedBy   = "lastModifiedBy"
+	LastModifiedDate = "lastModifiedDate"
+
+	CreatedByDBField        = "created_by"
+	CreatedDateDBField      = "created_on_utc"
+	LastModifiedByDBField   = "last_modified_by"
+	LastModifiedDateDBField = "last_modified_on_utc"
+)

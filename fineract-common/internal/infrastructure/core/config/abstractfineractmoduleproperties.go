@@ -1,2 +1,6 @@
-// Source: fineract-core/src/main/java/org/apache/fineract/infrastructure/core/config/AbstractFineractModuleProperties.java
 package config
+
+// AbstractFineractModuleProperties is the base for Fineract module properties.
+type AbstractFineractModuleProperties struct {
+	Enabled bool
+}

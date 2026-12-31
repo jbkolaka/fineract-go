@@ -58,7 +58,7 @@ func (d *ExternalServicesPropertiesCommandFromApiJsonDeserializer) ValidateForUp
 }
 
 func (d *ExternalServicesPropertiesCommandFromApiJsonDeserializer) GetNameKeys(json string) (map[string]struct{}, error) {
-	jsonMap, err := d.fromAPIJSONHelper.ExtractDataMap(json)
+	jsonMap, err := d.fromAPIJSONHelper.ExtractDataMap(nil, json)
 	if err != nil {
 		return nil, err
 	}

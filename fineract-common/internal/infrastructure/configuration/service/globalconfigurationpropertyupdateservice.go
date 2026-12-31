@@ -90,7 +90,7 @@ func (s *GlobalConfigurationPropertyUpdateService) Update(property *configuratio
 	if strings.EqualFold(property.Name, passwordPropertyName) {
 		if (property.Enabled && command.HasParameter(valueParamName) && (property.Value != nil && *property.Value == 0)) ||
 			(property.Enabled && !command.HasParameter(valueParamName) && (previousValue != nil && *previousValue == 0)) {
-			return nil, securityexception.NewForcePasswordResetException()
+			return nil, securityexception.NewForcePasswordResetError()
 		}
 	}
 

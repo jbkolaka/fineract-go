@@ -1,2 +1,6 @@
-// Source: fineract-core/src/main/java/org/apache/fineract/infrastructure/core/serialization/CommandSerializer.java
 package serialization
+
+// CommandSerializer serializes commands into another format.
+type CommandSerializer interface {
+	SerializeCommandToJSON(command interface{}) string
+}

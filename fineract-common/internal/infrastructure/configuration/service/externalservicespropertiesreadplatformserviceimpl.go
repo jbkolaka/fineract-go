@@ -162,7 +162,7 @@ func (s *ExternalServicesPropertiesReadPlatformServiceImpl) GetNotificationConfi
 			fcmEndPoint = &value
 		}
 	}
-	return gcmdomain.NewNotificationConfigurationData().SetServerKey(serverKey).SetGcmEndPoint(gcmEndPoint).SetFcmEndPoint(fcmEndPoint), nil
+	return gcmdomain.NewNotificationConfigurationData().SetServerKey(serverKey).SetGCMEndPoint(gcmEndPoint).SetFCMEndPoint(fcmEndPoint), nil
 }
 
 func externalServiceMapper(rs service.ResultSet, rowNum int) (*configurationdata.ExternalServicesPropertiesData, error) {

@@ -1,2 +1,6 @@
-// Source: fineract-core/src/main/java/org/apache/fineract/infrastructure/core/serialization/FromApiJsonDeserializer.java
 package serialization
+
+// FromAPIJSONDeserializer deserializes the JSON of an API request into a command.
+type FromAPIJSONDeserializer[T any] interface {
+	CommandFromAPIJSON(json string) T
+}

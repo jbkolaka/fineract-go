@@ -1,2 +1,15 @@
-// Source: fineract-core/src/main/java/org/apache/fineract/infrastructure/core/domain/FineractEvent.java
-package domain
+package coredomain
+
+// FineractEvent is the base for Fineract application events.
+type FineractEvent struct {
+	Source  interface{}
+	context *FineractContext
+}
+
+func NewFineractEvent(source interface{}, context *FineractContext) *FineractEvent {
+	return &FineractEvent{Source: source, context: context}
+}
+
+func (e *FineractEvent) GetContext() *FineractContext {
+	return e.context
+}

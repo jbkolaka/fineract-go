@@ -56,7 +56,7 @@ func (s *AccountNumberFormatWritePlatformServiceJpaRepositoryImpl) CreateAccount
 	}
 
 	return coredata.NewCommandProcessingResultBuilder().
-		WithEntityID(accountNumberFormat.ID).
+		WithEntityID(&accountNumberFormat.ID).
 		Build(), nil
 }
 
@@ -96,7 +96,7 @@ func (s *AccountNumberFormatWritePlatformServiceJpaRepositoryImpl) UpdateAccount
 
 	return coredata.NewCommandProcessingResultBuilder().
 		WithCommandID(command.CommandID()).
-		WithEntityID(accountNumberFormatID).
+		WithEntityID(&accountNumberFormatID).
 		With(actualChanges).
 		Build(), nil
 }
@@ -111,7 +111,7 @@ func (s *AccountNumberFormatWritePlatformServiceJpaRepositoryImpl) DeleteAccount
 	}
 
 	return coredata.NewCommandProcessingResultBuilder().
-		WithEntityID(accountNumberFormatID).
+		WithEntityID(&accountNumberFormatID).
 		Build(), nil
 }
 

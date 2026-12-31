@@ -1,6 +1,6 @@
-package api
+package annotation
 
-import "github.com/apache/fineract/infrastructure/core/data"
+import "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/data"
 
 // ApiFacingEnum is implemented by enums that can be returned via the API.
 type ApiFacingEnum interface {
@@ -28,7 +28,7 @@ func GetStringEnumOptionData[T ApiFacingEnum](values []T, name string) *data.Str
 	}
 	for _, v := range values {
 		if v.Name() == name {
-			return v.GetValueAsStringEnumOptionData()
+			return data.NewStringEnumOptionData(v.Name(), v.GetCode(), v.GetHumanReadableName())
 		}
 	}
 	return nil

@@ -1,7 +1,7 @@
 package async
 
 import (
-	taskexecutorconfig "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/config"
+	config "github.com/jbkolaka/fineract-go/fineract-common/internal/infrastructure/core/config"
 )
 
 // SpringAsyncConfig configures the async task executors.
@@ -26,8 +26,8 @@ func NewSpringAsyncConfig() *SpringAsyncConfig {
 // worker. In Go, use a worker pool of size 1 (e.g. a buffered channel of size 1
 // with a single consumer goroutine, or a semaphore/errgroup) — adjust to your
 // worker pool library.
-func (c *SpringAsyncConfig) LoanCOBCatchUpThreadPoolTaskExecutor() *taskexecutorconfig.TaskExecutor {
-	executor := taskexecutorconfig.NewTaskExecutor()
+func (c *SpringAsyncConfig) LoanCOBCatchUpThreadPoolTaskExecutor() *config.ThreadPoolTaskExecutor {
+	executor := config.NewThreadPoolTaskExecutor()
 	executor.SetMaxPoolSize(1)
 	return executor
 }
@@ -36,8 +36,8 @@ func (c *SpringAsyncConfig) LoanCOBCatchUpThreadPoolTaskExecutor() *taskexecutor
 // for the working capital loan COB catch-up task. In Java the bean is
 // registered under
 // TaskExecutorConstant.WORKING_CAPITAL_LOAN_COB_CATCH_UP_TASK_EXECUTOR_BEAN_NAME.
-func (c *SpringAsyncConfig) WorkingCapitalLoanCOBCatchUpThreadPoolTaskExecutor() *taskexecutorconfig.TaskExecutor {
-	executor := taskexecutorconfig.NewTaskExecutor()
+func (c *SpringAsyncConfig) WorkingCapitalLoanCOBCatchUpThreadPoolTaskExecutor() *config.ThreadPoolTaskExecutor {
+	executor := config.NewThreadPoolTaskExecutor()
 	executor.SetMaxPoolSize(1)
 	return executor
 }

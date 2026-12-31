@@ -6,6 +6,8 @@ Shared core primitives, JWT verification, error types, validation builders, conf
 
 ## Status Snapshot
 
+> Build status: `go build ./...` passes (Go 1.22+).
+
 | Metric | Count |
 | --- | ---: |
 | Total Go files | 587 |

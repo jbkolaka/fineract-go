@@ -1,2 +1,17 @@
-// Source: fineract-core/src/main/java/org/apache/fineract/infrastructure/core/serialization/GoogleGsonSerializerHelper.java
 package serialization
+
+type GoogleGsonSerializerHelper struct{}
+
+func NewGoogleGsonSerializerHelper() *GoogleGsonSerializerHelper { return &GoogleGsonSerializerHelper{} }
+
+func (h *GoogleGsonSerializerHelper) CreateGsonBuilderForPartialResponseFiltering(responseParameters map[string]struct{}) *Gson {
+	return nil
+}
+
+func (h *GoogleGsonSerializerHelper) CreateGsonBuilderWithParameterExclusionSerializationStrategy(supportedParameters, responseParameters map[string]struct{}) *Gson {
+	return nil
+}
+
+func (h *GoogleGsonSerializerHelper) SerializedJSONFrom(serializer *Gson, dataObjects ...interface{}) string {
+	return ""
+}

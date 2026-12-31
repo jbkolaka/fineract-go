@@ -1,15 +1,44 @@
-package domain
+package coredomain
 
-// FineractPlatformTenant is the platform tenant entity.
+// FineractPlatformTenant represents a Fineract tenant.
 type FineractPlatformTenant struct {
-	Identifier string
-	Name        string
+	ID               *int64
+	TenantIdentifier string
+	Name             string
+	TimezoneID       string
+	Connection       *FineractPlatformTenantConnection
 }
 
-// TenantIdentifier returns the tenant identifier.
-func (t *FineractPlatformTenant) TenantIdentifier() string {
-	if t == nil {
-		return ""
+func NewFineractPlatformTenant(id *int64, tenantIdentifier, name, timezoneID string, connection *FineractPlatformTenantConnection) *FineractPlatformTenant {
+	return &FineractPlatformTenant{
+		ID:               id,
+		TenantIdentifier: tenantIdentifier,
+		Name:             name,
+		TimezoneID:       timezoneID,
+		Connection:       connection,
 	}
-	return t.Identifier
+}
+
+func (t *FineractPlatformTenant) Equal(other *FineractPlatformTenant) bool {
+	if t == nil && other == nil {
+		return true
+	}
+	if t == nil || other == nil {
+		return false
+	}
+	return int64PtrEqual(t.ID, other.ID) &&
+		t.TenantIdentifier == other.TenantIdentifier &&
+		t.Name == other.Name &&
+		t.TimezoneID == other.TimezoneID &&
+		t.Connection.Equal(other.Connection)
+}
+
+func int64PtrEqual(a, b *int64) bool {
+	if a == nil && b == nil {
+		return true
+	}
+	if a == nil || b == nil {
+		return false
+	}
+	return *a == *b
 }

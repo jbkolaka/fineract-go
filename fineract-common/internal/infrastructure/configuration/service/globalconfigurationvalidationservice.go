@@ -37,7 +37,7 @@ func (s *GlobalConfigurationValidationService) validateGlobalConfigurationNames(
 	tenants := s.tenantDetailsService.FindAllTenants()
 	if len(tenants) > 0 {
 		for _, tenant := range tenants {
-			service.SetTenant(&service.Tenant{Identifier: tenant.TenantIdentifier()})
+			service.SetTenant(&service.Tenant{Identifier: tenant.TenantIdentifier})
 			if err := s.validateGlobalConfigurationForIndividualTenant(tenant); err != nil {
 				return err
 			}
@@ -47,7 +47,7 @@ func (s *GlobalConfigurationValidationService) validateGlobalConfigurationNames(
 }
 
 func (s *GlobalConfigurationValidationService) validateGlobalConfigurationForIndividualTenant(tenant *coredomain.FineractPlatformTenant) error {
-	log.Printf("debug: Validating global configuration for %s", tenant.TenantIdentifier())
+	log.Printf("debug: Validating global configuration for %s", tenant.TenantIdentifier)
 	globalConfigurationNames, err := s.getGlobalConfigurationNames(tenant)
 	if err != nil {
 		return err

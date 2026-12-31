@@ -34,12 +34,9 @@ func (d *CodeCommandFromApiJsonDeserializer) ValidateForCreate(json string) erro
 	}
 
 	var dataValidationErrors []*coredata.APIParameterError
-	baseDataValidator := coredata.NewDataValidatorBuilder(&dataValidationErrors).Resource("code")
+	baseDataValidator := coredata.NewDataValidatorBuilderWithErrors(dataValidationErrors).Resource("code")
 
-	element, err := d.fromAPIJSONHelper.Parse(json)
-	if err != nil {
-		return err
-	}
+	element := d.fromAPIJSONHelper.Parse(json)
 
 	name := d.fromAPIJSONHelper.ExtractStringNamed("name", element)
 	baseDataValidator.Reset().Parameter("name").Value(name).NotBlank().NotExceedingLengthOf(100)
@@ -58,12 +55,9 @@ func (d *CodeCommandFromApiJsonDeserializer) ValidateForUpdate(json string) erro
 	}
 
 	var dataValidationErrors []*coredata.APIParameterError
-	baseDataValidator := coredata.NewDataValidatorBuilder(&dataValidationErrors).Resource("code")
+	baseDataValidator := coredata.NewDataValidatorBuilderWithErrors(dataValidationErrors).Resource("code")
 
-	element, err := d.fromAPIJSONHelper.Parse(json)
-	if err != nil {
-		return err
-	}
+	element := d.fromAPIJSONHelper.Parse(json)
 	if d.fromAPIJSONHelper.ParameterExists("name", element) {
 		name := d.fromAPIJSONHelper.ExtractStringNamed("name", element)
 		baseDataValidator.Reset().Parameter("name").Value(name).NotBlank().NotExceedingLengthOf(100)
